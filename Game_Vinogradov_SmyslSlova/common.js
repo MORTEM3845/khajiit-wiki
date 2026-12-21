@@ -25,13 +25,10 @@ class GameStorage {
         }
     }
 
-    static setPreference(name, value) {
-        try { localStorage.setItem("lexicon-" + name, value); } catch { /* игра работает без хранилища */ }
-    }
+}
 
-    static getPreference(name, fallback) {
-        try { return localStorage.getItem("lexicon-" + name) || fallback; } catch { return fallback; }
-    }
+function byId(id) {
+    return document.getElementById(id);
 }
 
 function applyPalette(value) {
@@ -42,6 +39,7 @@ function applyPalette(value) {
 
 function shuffle(items) {
     const result = items.slice();
+    // Меняем каждый элемент со случайным элементом перед ним.
     for (let i = result.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [result[i], result[j]] = [result[j], result[i]];
@@ -57,5 +55,5 @@ function makeElement(tag, className = "", text = "") {
 }
 
 function createRunId() {
-    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    return Date.now() + "-" + Math.random();
 }

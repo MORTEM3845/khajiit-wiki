@@ -8,12 +8,13 @@
 }
 .drawing div { position: absolute; }
 .dino-tail {
-    width: 86px;
-    height: 100px;
-    left: 8px;
+    /* Изогнутый хвост получается из тени круглой фигуры. */
+    width: 72px;
+    height: 83px;
+    left: 24px;
     top: 24px;
-    background: #95c72c;
-    clip-path: path("M 44 5 C 13 12 0 42 5 64 C 9 81 26 94 48 94 L 77 80 C 51 75 29 62 29 45 C 27 30 33 17 44 5 Z");
+    border-radius: 50%;
+    box-shadow: -20px 10px 0 #95c72c;
 }
 .dino-neck {
     width: 42px;
@@ -31,7 +32,7 @@
     top: 76px;
     border-radius: 53% 55% 48% 48%;
     transform: rotate(10deg);
-    background: radial-gradient(ellipse at 68% 80%, #f4fbdc 3%, #cbe58b 32%, #a5ce49 57%, #8abb20 85%);
+    background: radial-gradient(ellipse at 68% 80%, #f4fbdc, #95c72c 80%);
 }
 .dino-head {
     width: 59px;

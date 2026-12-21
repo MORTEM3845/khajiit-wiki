@@ -13,11 +13,6 @@
 
 .piece, .target {
     position: absolute;
-    width: var(--width);
-    height: var(--height);
-    left: var(--x);
-    top: var(--y);
-    transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
 }
 .target { border: 1px dashed #777; background: #eee; pointer-events: none; }
 .piece { border: 0; padding: 0; cursor: grab; background: transparent; touch-action: none; }

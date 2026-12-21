@@ -1,15 +1,15 @@
 "use strict";
 
-const board = document.querySelector("#board");
-const count = document.querySelector("#count");
-const rotateButton = document.querySelector("#rotate");
-const resetButton = document.querySelector("#reset");
-const selectionLabel = document.querySelector("#selection");
-const message = document.querySelector("#message");
+const board = document.getElementById("board");
+const rotateButton = document.getElementById("rotate");
+const resetButton = document.getElementById("reset");
+const count = document.getElementById("count");
+const selection = document.getElementById("selection");
+const message = document.getElementById("message");
 
-// Координаты и размеры заданы в условной системе 760 × 360.
 const width = 760;
 const height = 360;
+// Размер, начальная позиция, угол, правильная позиция и слой каждой детали.
 const definitions = [
     { name: "Дымоход", type: "chimney", w: 30, h: 72, x: 345, y: 170, angle: 90, targetX: 635, targetY: 83, layer: 1 },
     { name: "Стена", type: "wall", w: 168, h: 122, x: 268, y: 105, angle: 180, targetX: 575, targetY: 211, layer: 2 },
@@ -23,109 +23,105 @@ let pieces = [];
 let selected = null;
 let drag = null;
 
-function setGeometry(element, definition, x, y, angle = 0) {
-    element.style.setProperty("--width", definition.w / width * 100 + "%");
-    element.style.setProperty("--height", definition.h / height * 100 + "%");
-    element.style.setProperty("--x", x / width * 100 + "%");
-    element.style.setProperty("--y", y / height * 100 + "%");
-    element.style.setProperty("--angle", angle + "deg");
+// Проценты позволяют сохранить расположение при изменении размера поля.
+function draw(element, piece, x, y, angle) {
+    element.style.width = piece.w / width * 100 + "%";
+    element.style.height = piece.h / height * 100 + "%";
+    element.style.left = x / width * 100 + "%";
+    element.style.top = y / height * 100 + "%";
+    element.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
 }
 
-function renderPiece(piece) {
-    setGeometry(piece.element, piece.definition, piece.x, piece.y, piece.angle);
+function drawPiece(piece) {
+    draw(piece.element, piece, piece.x, piece.y, piece.angle);
 }
 
-function choosePiece(piece) {
-    selected?.element.classList.remove("selected");
-    selected = piece?.fixed ? null : piece;
-    selected?.element.classList.add("selected");
-    rotateButton.disabled = selected === null;
-    selectionLabel.textContent = selected ? "Выбрано: " + selected.definition.name : "Выберите деталь";
+function selectPiece(piece) {
+    if (selected) selected.element.classList.remove("selected");
+    selected = piece;
+    rotateButton.disabled = !piece;
+    selection.textContent = piece ? "Выбрано: " + piece.name : "Выберите деталь";
+    if (piece) piece.element.classList.add("selected");
 }
 
-function updateProgress() {
-    const finished = pieces.filter(piece => piece.fixed).length;
-    count.textContent = "Собрано " + finished + " из " + pieces.length + " деталей";
-    if (finished === pieces.length) {
+function updateCount() {
+    const placed = pieces.filter(piece => piece.fixed).length;
+    count.textContent = "Собрано " + placed + " из " + pieces.length + " деталей";
+    if (placed === pieces.length) {
         board.classList.add("assembled");
         message.textContent = "Отлично! Домик собран правильно.";
     }
 }
 
 function checkPlacement(piece) {
-    const targetX = piece.definition.targetX;
-    const targetY = piece.definition.targetY;
-    if (Math.hypot(piece.x - targetX, piece.y - targetY) <= 23 && piece.angle === 0) {
-        piece.x = targetX;
-        piece.y = targetY;
-        piece.fixed = true;
-        piece.element.classList.add("fixed");
-        piece.element.style.zIndex = piece.definition.layer;
-        piece.element.disabled = true;
-        renderPiece(piece);
-        choosePiece(null);
-        updateProgress();
-    }
+    // Деталь закрепляется только рядом с правильной точкой и при угле 0°.
+    const distance = Math.hypot(piece.x - piece.targetX, piece.y - piece.targetY);
+    if (distance > 23 || piece.angle !== 0) return;
+
+    piece.x = piece.targetX;
+    piece.y = piece.targetY;
+    piece.fixed = true;
+    piece.element.disabled = true;
+    piece.element.classList.add("fixed");
+    piece.element.style.zIndex = piece.layer;
+    drawPiece(piece);
+    selectPiece(null);
+    updateCount();
 }
 
-function rotatePiece() {
-    if (selected === null) return;
-    selected.angle = (selected.angle + 90) % 360;
-    renderPiece(selected);
-    checkPlacement(selected);
-}
-
-function pointOnBoard(event) {
-    const bounds = board.getBoundingClientRect();
+function point(event) {
+    const rect = board.getBoundingClientRect();
     return {
-        x: (event.clientX - bounds.left) / bounds.width * width,
-        y: (event.clientY - bounds.top) / bounds.height * height
+        x: (event.clientX - rect.left) / rect.width * width,
+        y: (event.clientY - rect.top) / rect.height * height
     };
 }
 
-function pointerDown(event, piece) {
+function startDrag(event, piece) {
     if (event.button !== 0 || piece.fixed) return;
     event.preventDefault();
-    choosePiece(piece);
-    const point = pointOnBoard(event);
-    drag = { piece, dx: point.x - piece.x, dy: point.y - piece.y };
+    selectPiece(piece);
+    const mouse = point(event);
+    drag = { piece, dx: mouse.x - piece.x, dy: mouse.y - piece.y };
     piece.element.setPointerCapture(event.pointerId);
     piece.element.classList.add("dragging");
     piece.element.style.zIndex = 20;
 }
 
-function pointerMove(event) {
-    if (drag === null) return;
-    const point = pointOnBoard(event);
+function moveDrag(event) {
+    if (!drag) return;
     const piece = drag.piece;
-    const rotated = piece.angle % 180 !== 0;
-    const halfW = (rotated ? piece.definition.h : piece.definition.w) / 2;
-    const halfH = (rotated ? piece.definition.w : piece.definition.h) / 2;
-    piece.x = Math.min(width - halfW, Math.max(halfW, point.x - drag.dx));
-    piece.y = Math.min(height - halfH, Math.max(halfH, point.y - drag.dy));
-    renderPiece(piece);
+    const mouse = point(event);
+    const turned = piece.angle % 180 !== 0;
+    const halfW = (turned ? piece.h : piece.w) / 2;
+    const halfH = (turned ? piece.w : piece.h) / 2;
+    piece.x = Math.max(halfW, Math.min(width - halfW, mouse.x - drag.dx));
+    piece.y = Math.max(halfH, Math.min(height - halfH, mouse.y - drag.dy));
+    drawPiece(piece);
 }
 
-function pointerUp() {
-    if (drag === null) return;
+function endDrag() {
+    if (!drag) return;
     const piece = drag.piece;
     drag = null;
     piece.element.classList.remove("dragging");
-    piece.element.style.zIndex = 10 + piece.definition.layer;
+    piece.element.style.zIndex = 10 + piece.layer;
     checkPlacement(piece);
 }
 
 function resetPuzzle() {
     drag = null;
-    choosePiece(null);
+    selectPiece(null);
     board.classList.remove("assembled");
     board.querySelectorAll(".piece, .target").forEach(element => element.remove());
     message.textContent = "";
-    pieces = definitions.map(definition => {
+    pieces = [];
+
+    for (const definition of definitions) {
         const target = document.createElement("div");
         target.className = "target " + definition.type;
-        setGeometry(target, definition, definition.targetX, definition.targetY);
         target.style.zIndex = definition.layer;
+        draw(target, definition, definition.targetX, definition.targetY, 0);
         board.append(target);
 
         const element = document.createElement("button");
@@ -133,40 +129,26 @@ function resetPuzzle() {
         element.className = "piece " + definition.type;
         element.setAttribute("aria-label", definition.name);
         element.style.zIndex = 10 + definition.layer;
-        const piece = { definition, element, x: definition.x, y: definition.y, angle: definition.angle, fixed: false };
-        renderPiece(piece);
 
-        element.addEventListener("pointerdown", event => pointerDown(event, piece));
-        element.addEventListener("pointermove", pointerMove);
-        element.addEventListener("pointerup", pointerUp);
-        element.addEventListener("pointercancel", pointerUp);
-        element.addEventListener("focus", () => choosePiece(piece));
-        element.addEventListener("contextmenu", event => {
-            event.preventDefault();
-            choosePiece(piece);
-            rotatePiece();
-        });
+        const piece = { ...definition, element, fixed: false };
+        pieces.push(piece);
+        drawPiece(piece);
+        element.onpointerdown = event => startDrag(event, piece);
+        element.onpointermove = moveDrag;
+        element.onpointerup = endDrag;
+        element.onpointercancel = endDrag;
+        element.onfocus = () => selectPiece(piece);
         board.append(element);
-        return piece;
-    });
-    updateProgress();
+    }
+    updateCount();
 }
 
-rotateButton.addEventListener("click", rotatePiece);
-resetButton.addEventListener("click", resetPuzzle);
-document.addEventListener("keydown", event => {
-    if (selected === null) return;
-    if (event.code === "KeyR") {
-        event.preventDefault();
-        rotatePiece();
-    }
-    const shifts = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
-    if (shifts[event.key]) {
-        event.preventDefault();
-        selected.x += shifts[event.key][0];
-        selected.y += shifts[event.key][1];
-        renderPiece(selected);
-        checkPlacement(selected);
-    }
-});
+rotateButton.onclick = () => {
+    if (!selected) return;
+    selected.angle = (selected.angle + 90) % 360;
+    drawPiece(selected);
+    checkPlacement(selected);
+};
+
+resetButton.onclick = resetPuzzle;
 resetPuzzle();

@@ -13,9 +13,8 @@ const russian = [
     "Через тернии к звёздам"
 ];
 
-const remaining = latin.map((phrase, index) => index);
+const remaining = latin.map((_, index) => index);
 const container = document.getElementById("rand");
-let number = 0;
 
 document.getElementById("create").addEventListener("click", () => {
     if (remaining.length === 0) {
@@ -26,6 +25,7 @@ document.getElementById("create").addEventListener("click", () => {
     // Удаляем использованный индекс, чтобы пары не повторялись.
     const position = Math.floor(Math.random() * remaining.length);
     const phraseIndex = remaining.splice(position, 1)[0];
+    const number = container.children.length;
     const row = document.createElement("p");
     row.id = "phrase" + number;
     row.className = (number + 1) % 2 === 0 ? "class1" : "class2";
@@ -35,12 +35,10 @@ document.getElementById("create").addEventListener("click", () => {
     const original = document.createElement("i");
     original.textContent = '"' + latin[phraseIndex] + '"';
     const translation = document.createElement("span");
-    translation.className = "translation";
     translation.textContent = '"' + russian[phraseIndex] + '"';
 
     row.append(label, original, translation);
     container.append(row);
-    number++;
 });
 
 document.getElementById("recolor").addEventListener("click", () => {

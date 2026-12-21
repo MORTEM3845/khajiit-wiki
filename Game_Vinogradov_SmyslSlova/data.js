@@ -1,5 +1,6 @@
 "use strict";
 
+// Вопросы первого уровня: правильный ответ и три неверных варианта.
 const pairQuestions = [
     { question: "Как называют детёныша лошади?", answer: "Жеребёнок", choices: ["Телёнок", "Щенок", "Козлёнок"] },
     { question: "Как называют детёныша коровы?", answer: "Телёнок", choices: ["Ягнёнок", "Жеребёнок", "Котёнок"] },
@@ -15,6 +16,7 @@ const pairQuestions = [
     { question: "Найдите пару: медведь — …", answer: "Медведица", choices: ["Волчица", "Лисица", "Олениха"] }
 ];
 
+// Второй уровень: детёныш и соответствующее взрослое животное.
 const animalFamilies = [
     { child: "Щенок", childIcon: "🐶", adult: "Собака", adultIcon: "🐕" },
     { child: "Котёнок", childIcon: "🐱", adult: "Кошка", adultIcon: "🐈" },
@@ -27,6 +29,7 @@ const animalFamilies = [
     { child: "Медвежонок", childIcon: "🐻", adult: "Медведь", adultIcon: "🐻" }
 ];
 
+// Третий уровень: вопрос и две категории, из которых берутся карточки.
 const groups = [
     { question: "Разделите животных на домашних и диких.", categories: [
         { name: "Домашние", animals: [["Корова","🐄"],["Кошка","🐈"],["Собака","🐕"],["Коза","🐐"]] },
@@ -54,6 +57,7 @@ const groups = [
     ] }
 ];
 
+// Общие параметры каждого уровня.
 const levelSettings = [
     { title: "Смысловая пара", time: 90, reward: 10, penalty: 4, animation: ".5s", questions: pairQuestions },
     { title: "Путь домой", time: 75, reward: 20, penalty: 7, animation: ".35s", questions: animalFamilies },

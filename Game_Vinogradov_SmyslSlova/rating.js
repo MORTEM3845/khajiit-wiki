@@ -1,7 +1,7 @@
 "use strict";
 
 const params = new URLSearchParams(location.search);
-applyPalette(params.get("palette") || GameStorage.getPreference("palette", "forest"));
+applyPalette(params.get("palette"));
 const recordId = params.get("id");
 let current = null;
 let stored = true;
@@ -18,17 +18,17 @@ if (recordId && params.has("score")) {
         date: params.get("date") || new Date().toISOString()
     };
     stored = GameStorage.save(current);
-    document.querySelector("#result").hidden = false;
-    document.querySelector("#result-title").textContent = current.result === "Победа" ? "Поздравляем, " + current.name + "!" : "Игра завершена, " + current.name;
-    document.querySelector("#result-description").textContent = "Пройдено уровней: " + current.completed + " из 3. Верных ответов: " + current.correct + " из " + current.answered + ".";
-    document.querySelector("#result-score").textContent = current.score + " б.";
+    byId("result").hidden = false;
+    byId("result-title").textContent = current.result === "Победа" ? "Поздравляем, " + current.name + "!" : "Игра завершена, " + current.name;
+    byId("result-description").textContent = "Пройдено уровней: " + current.completed + " из 3. Верных ответов: " + current.correct + " из " + current.answered + ".";
+    byId("result-score").textContent = current.score + " б.";
 }
 
 const records = GameStorage.load();
 if (current && !records.some(item => item.id === current.id)) records.push(current);
 records.sort((a, b) => b.score - a.score || b.completed - a.completed || a.date.localeCompare(b.date));
-const body = document.querySelector("#rating-body");
-const note = document.querySelector("#rating-note");
+const body = byId("rating-body");
+const note = byId("rating-note");
 note.textContent = !stored ? "Хранилище браузера недоступно. Текущий результат показан отдельно." :
     records.length ? "Результаты сохраняются в этом браузере." : "Пока нет результатов. Начните первую игру.";
 

@@ -12,23 +12,16 @@ class WordGame {
         this.completed = 0;
         this.totalCorrect = 0;
         this.totalAnswered = 0;
-        this.field = document.querySelector("#field");
-        this.question = document.querySelector("#question");
-        this.instruction = document.querySelector("#instruction");
-        this.feedback = document.querySelector("#feedback");
-        this.summary = document.querySelector("#summary");
-        this.endButton = document.querySelector("#end-level");
-        this.totalDisplay = document.querySelector("#score");
-        this.correctDisplay = document.querySelector("#correct");
-        this.roundDisplay = document.querySelector("#round");
-        this.timeDisplay = document.querySelector("#time");
-        this.bar = document.querySelector("#time-bar");
-        this.endButton.addEventListener("click", () => this.finishLevel("Уровень завершён игроком."));
+        this.field = byId("field");
+        this.question = byId("question");
+        this.instruction = byId("instruction");
+        byId("end-level").onclick = () => this.finishLevel("Уровень завершён игроком.");
         document.addEventListener("keydown", event => this.handleKey(event));
         this.startLevel();
     }
 
     startLevel() {
+        // Берём четыре разных случайных задания текущего уровня.
         this.settings = levelSettings[this.level - 1];
         this.questions = shuffle(this.settings.questions).slice(0, 4);
         this.index = 0;
@@ -39,12 +32,12 @@ class WordGame {
         this.locked = false;
         this.path = null;
         this.group = null;
-        this.endButton.disabled = false;
-        this.summary.hidden = true;
+        byId("end-level").disabled = false;
+        byId("summary").hidden = true;
         document.querySelector(".play-area").hidden = false;
-        document.querySelector("#level-number").textContent = "Уровень " + this.level + " из 3" + (this.demo ? " · демонстрация" : "");
-        document.querySelector("#level-name").textContent = this.settings.title;
-        document.querySelector("#player-label").textContent = this.name + " · +" + this.settings.reward + " / −" + this.settings.penalty + " баллов за раунд";
+        byId("level-number").textContent = "Уровень " + this.level + " из 3" + (this.demo ? " · демонстрация" : "");
+        byId("level-name").textContent = this.settings.title;
+        byId("player-label").textContent = this.name + " · +" + this.settings.reward + " / −" + this.settings.penalty + " баллов за раунд";
         this.field.style.setProperty("--speed", this.settings.animation);
         this.renderQuestion();
         this.tick();
@@ -54,21 +47,21 @@ class WordGame {
     tick() {
         if (!this.active) return;
         const left = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
-        this.timeDisplay.textContent = left + " с";
-        this.bar.style.width = Math.min(100, left / this.settings.time * 100) + "%";
-        this.bar.classList.toggle("warning", left <= 15);
+        byId("time").textContent = left + " с";
+        byId("time-bar").style.width = left / this.settings.time * 100 + "%";
+        byId("time-bar").classList.toggle("warning", left <= 15);
         if (left === 0) this.finishLevel("Время уровня истекло.");
     }
 
     updateStats() {
-        this.totalDisplay.textContent = this.total;
-        this.correctDisplay.textContent = this.correct + " / 4";
-        this.roundDisplay.textContent = Math.min(this.index + 1, 4) + " / 4";
+        byId("score").textContent = this.total;
+        byId("correct").textContent = this.correct + " / 4";
+        byId("round").textContent = Math.min(this.index + 1, 4) + " / 4";
     }
 
     showFeedback(text, error = false) {
-        this.feedback.textContent = text;
-        this.feedback.classList.toggle("error", error);
+        byId("feedback").textContent = text;
+        byId("feedback").classList.toggle("error", error);
     }
 
     renderQuestion() {
@@ -80,11 +73,12 @@ class WordGame {
         this.updateStats();
         const question = this.questions[this.index];
         if (this.level === 1) this.renderPairs(question);
-        if (this.level === 2) this.renderPath(question);
-        if (this.level === 3) this.renderGroups(question);
+        else if (this.level === 2) this.renderPath(question);
+        else this.renderGroups(question);
     }
 
     answer(correct, explanation) {
+        // Не принимаем второй ответ, пока не появился следующий раунд.
         if (!this.active || this.locked) return;
         this.locked = true;
         const change = correct ? this.settings.reward : -this.settings.penalty;
@@ -105,6 +99,7 @@ class WordGame {
         }, Math.max(380, 750 - this.level * 100));
     }
 
+    // Уровень 1: создать кнопки и проверить двойное нажатие.
     renderPairs(question) {
         this.question.textContent = question.question;
         this.instruction.textContent = "Дважды нажмите на нужное слово. С клавиатуры — Tab и Enter.";
@@ -112,7 +107,6 @@ class WordGame {
         for (const word of shuffle([question.answer, ...question.choices])) {
             const button = makeElement("button", "word-option", word);
             button.type = "button";
-            let lastTap = 0;
             const submit = () => {
                 if (!this.active || this.locked) return;
                 const correct = word === question.answer;
@@ -120,28 +114,19 @@ class WordGame {
                 options.querySelectorAll("button").forEach(option => option.disabled = true);
                 this.answer(correct, correct ? "Верная смысловая связь!" : "Правильный ответ: " + question.answer + ".");
             };
-            button.addEventListener("click", () => {
-                options.querySelectorAll(".selected").forEach(option => option.classList.remove("selected"));
-                button.classList.add("selected");
-            });
-            button.addEventListener("dblclick", submit);
-            button.addEventListener("keydown", event => {
+            button.ondblclick = submit;
+            button.onkeydown = event => {
                 if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
                     submit();
                 }
-            });
-            button.addEventListener("pointerup", event => {
-                if (event.pointerType === "touch") {
-                    if (Date.now() - lastTap < 450) submit();
-                    lastTap = Date.now();
-                }
-            });
+            };
             options.append(button);
         }
         this.field.append(options);
     }
 
+    // Уровень 2: создать поле и три возможных цели.
     renderPath(family) {
         this.question.textContent = "Помогите детёнышу («" + family.child + "») найти взрослое животное.";
         this.instruction.textContent = "Используйте стрелки на клавиатуре или кнопки. Обходите препятствия.";
@@ -154,18 +139,18 @@ class WordGame {
         const layout = makeElement("div", "path-layout");
         const grid = makeElement("div", "path-grid");
         const cells = [];
-        for (let row = 0; row < 3; row++) {
-            for (let column = 0; column < 5; column++) {
-                const cell = makeElement("div", "path-cell");
-                const index = row * 5 + column;
-                if (blocked.has(index)) cell.classList.add("wall");
-                if (column === 4) {
-                    cell.classList.add("goal");
-                    cell.append(makeElement("span", "animal-icon", destinations[row].adultIcon), makeElement("span", "", destinations[row].adult));
-                }
-                cells.push(cell);
-                grid.append(cell);
+        // Нумеруем клетки от 0 до 14. Последняя клетка каждой строки — цель.
+        for (let index = 0; index < 15; index++) {
+            const cell = makeElement("div", "path-cell");
+            if (blocked.has(index)) cell.classList.add("wall");
+            if (index % 5 === 4) {
+                const adult = destinations[Math.floor(index / 5)];
+                cell.classList.add("goal");
+                cell.append(makeElement("span", "animal-icon", adult.adultIcon));
+                cell.append(makeElement("span", "", adult.adult));
             }
+            cells.push(cell);
+            grid.append(cell);
         }
         const start = Math.floor(Math.random() * 3) * 5;
         const mover = makeElement("span", "mover", family.childIcon);
@@ -174,11 +159,16 @@ class WordGame {
         cells[start].classList.add("path");
         this.path = { family, destinations, blocked, cells, position: start, mover };
         const arrows = makeElement("div", "arrows");
-        for (const [direction, key, symbol] of [["up","ArrowUp","↑"],["left","ArrowLeft","←"],["down","ArrowDown","↓"],["right","ArrowRight","→"]]) {
+        for (const [direction, key, symbol, label] of [
+            ["up", "ArrowUp", "↑", "Вверх"],
+            ["left", "ArrowLeft", "←", "Влево"],
+            ["down", "ArrowDown", "↓", "Вниз"],
+            ["right", "ArrowRight", "→", "Вправо"]
+        ]) {
             const button = makeElement("button", direction, symbol);
             button.type = "button";
-            button.setAttribute("aria-label", { up:"Вверх", left:"Влево", down:"Вниз", right:"Вправо" }[direction]);
-            button.addEventListener("click", () => this.movePath(key));
+            button.setAttribute("aria-label", label);
+            button.onclick = () => this.movePath(key);
             arrows.append(button);
         }
         layout.append(grid, arrows);
@@ -192,6 +182,7 @@ class WordGame {
         }
     }
 
+    // Переместить персонажа на соседнюю клетку.
     movePath(key) {
         const path = this.path;
         if (!path || !this.active || this.locked) return;
@@ -216,12 +207,17 @@ class WordGame {
         }
     }
 
+    // Уровень 3: создать карточки и две области для переноса.
     renderGroups(question) {
         this.question.textContent = question.question;
         this.instruction.textContent = "Перетащите каждую карточку в нужную группу или выберите её и нажмите на группу.";
         const categories = shuffle(question.categories);
-        const items = shuffle(categories.flatMap(category =>
-            shuffle(category.animals).slice(0, 2).map(([name, icon]) => ({ name, icon, category: category.name }))));
+        const items = [];
+        for (const category of categories) {
+            for (const [name, icon] of shuffle(category.animals).slice(0, 2)) {
+                items.push({ name, icon, category: category.name });
+            }
+        }
         const cards = makeElement("div", "animal-cards");
         const baskets = makeElement("div", "baskets");
         this.group = { total: items.length, placed: 0, errors: 0, selected: null };
@@ -230,60 +226,38 @@ class WordGame {
             basket.type = "button";
             basket.dataset.category = category.name;
             basket.append(makeElement("strong", "", category.name), makeElement("span", "basket-items"));
-            basket.addEventListener("click", () => {
-                if (this.group?.selected) this.placeAnimal(this.group.selected, basket);
-            });
+            const placeSelected = () => {
+                if (this.group.selected) this.placeAnimal(this.group.selected, basket);
+            };
+            // dragover разрешает перенос карточки в эту область.
+            basket.ondragover = event => event.preventDefault();
+            basket.ondrop = event => {
+                event.preventDefault();
+                placeSelected();
+            };
+            basket.onclick = placeSelected;
             baskets.append(basket);
         }
-        items.forEach(item => {
+        for (const item of shuffle(items)) {
             const card = makeElement("button", "animal-card");
             card.type = "button";
             card.append(makeElement("span", "", item.icon), document.createTextNode(item.name));
             item.element = card;
-            let drag = null;
-            card.addEventListener("pointerdown", event => {
-                if (event.button !== 0 || !this.active || this.locked || item.placed) return;
+            card.draggable = true;
+            card.ondragstart = event => {
                 this.selectAnimal(item);
-                drag = { x: event.clientX, y: event.clientY, moved: false };
-                card.setPointerCapture(event.pointerId);
-            });
-            card.addEventListener("pointermove", event => {
-                if (!drag) return;
-                const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-                if (Math.hypot(dx, dy) > 4) drag.moved = true;
-                if (drag.moved) {
-                    card.classList.add("dragging");
-                    card.style.transform = "translate(" + dx + "px," + dy + "px)";
-                }
-            });
-            card.addEventListener("pointerup", event => {
-                if (!drag) return;
-                const moved = drag.moved;
-                drag = null;
-                card.classList.remove("dragging");
-                card.style.transform = "";
-                if (moved) {
-                    const target = Array.from(baskets.children).find(basket => {
-                        const box = basket.getBoundingClientRect();
-                        return event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-                    });
-                    if (target) this.placeAnimal(item, target);
-                }
-            });
-            card.addEventListener("pointercancel", () => {
-                drag = null;
-                card.classList.remove("dragging");
-                card.style.transform = "";
-            });
-            card.addEventListener("click", () => this.selectAnimal(item));
+                event.dataTransfer.setData("text/plain", item.name);
+            };
+            // Запасной способ для сенсорного экрана: выбрать карточку и группу.
+            card.onclick = () => this.selectAnimal(item);
             cards.append(card);
-        });
+        }
         this.field.append(cards, baskets);
     }
 
     selectAnimal(item) {
         if (!this.active || this.locked || item.placed) return;
-        this.group.selected?.element.classList.remove("selected");
+        if (this.group.selected) this.group.selected.element.classList.remove("selected");
         this.group.selected = item;
         item.element.classList.add("selected");
     }
@@ -316,14 +290,14 @@ class WordGame {
         this.locked = true;
         clearInterval(this.timer);
         clearTimeout(this.transition);
-        this.endButton.disabled = true;
+        byId("end-level").disabled = true;
         const passed = this.correct >= 3 && this.levelScore > 0;
         if (passed && !this.demo) this.completed++;
-        this.summary.hidden = false;
+        byId("summary").hidden = false;
         document.querySelector(".play-area").hidden = true;
-        document.querySelector("#summary-title").textContent = passed ? "Уровень пройден!" : "Уровень не пройден";
-        document.querySelector("#summary-text").textContent = reason + " Верно: " + this.correct + " из 4. Баллы за уровень: " + this.levelScore + ".";
-        const controls = document.querySelector("#summary-controls");
+        byId("summary-title").textContent = passed ? "Уровень пройден!" : "Уровень не пройден";
+        byId("summary-text").textContent = reason + " Верно: " + this.correct + " из 4. Баллы за уровень: " + this.levelScore + ".";
+        const controls = byId("summary-controls");
         controls.replaceChildren();
         const makeButton = (text, action) => {
             const button = makeElement("button", "", text);
@@ -346,7 +320,6 @@ class WordGame {
             this.saveResult();
             makeButton("Посмотреть рейтинг →", () => this.finishGame());
         }
-        this.summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     saveResult() {

@@ -11,7 +11,6 @@ body[data-palette="sea"] { background: #eaf5ff; }
 
 .word-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 500px; }
 .word-option { min-height: 45px; cursor: pointer; touch-action: manipulation; animation: appear var(--speed, .4s) both; }
-.word-option.selected { outline: 2px solid #444; }
 .word-option.good { background: #d3efce; }
 .word-option.bad { background: #ffd5d5; }
 
@@ -41,10 +40,9 @@ body[data-palette="sea"] { background: #eaf5ff; }
 .arrows .right { grid-column: 3; }
 
 .animal-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 600px; margin-bottom: 12px; }
-.animal-card { position: relative; min-height: 60px; cursor: grab; touch-action: none; user-select: none; animation: appear var(--speed, .3s) both; }
+.animal-card { min-height: 60px; cursor: grab; user-select: none; animation: appear var(--speed, .3s) both; }
 .animal-card span { display: block; font-size: 25px; }
 .animal-card.selected { outline: 2px solid #444; }
-.animal-card.dragging { cursor: grabbing; z-index: 3; animation: none; }
 .animal-card.placed { visibility: hidden; }
 .baskets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 600px; }
 .basket { min-height: 90px; border: 1px dashed #555; background: #eee; cursor: pointer; }
