@@ -3,45 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DOM — Лексикон</title>
+    <title>Лабораторная работа 4</title>
     <link rel="stylesheet" href="../assets/style.css">
     <link rel="stylesheet" href="dom.css">
     <script src="dom.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-    <div class="container header-inner">
-        <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Слова и природа</small></span></a>
-        <nav class="site-nav" aria-label="Основное меню">
-            <a href="../index.html">Главная</a>
-            <a href="css.html">Рисунок CSS</a>
-            <a href="flex.html">Flexbox</a>
-            <a href="dom.html" aria-current="page">DOM</a>
-            <a href="drag.html">Перетаскивание</a>
-            <a class="nav-game" href="../Game_Vinogradov_SmyslSlova/index.html">Игра</a>
-        </nav>
-    </div>
+<header>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Учебный сайт</a>
+    <nav aria-label="Меню">
+        <a href="../index.html">ЛР 1. Вёрстка</a>
+        <a href="../labs/css.html">ЛР 2. CSS</a>
+        <a href="../labs/flex.html">ЛР 3. Flexbox</a>
+        <a href="../labs/dom.html" aria-current="page">ЛР 4. DOM</a>
+        <a href="../labs/drag.html">ЛР 5. Перетаскивание</a>
+        <a href="../Game_Vinogradov_SmyslSlova/index.html">Курсовая работа</a>
+    </nav>
 </header>
-<main class="container">
-    <div class="page-heading">
-        <p class="eyebrow">Лабораторная работа 4 · Вариант 2</p>
-        <h1>Латинские высказывания</h1>
-        <p class="lead">Добавляйте высказывания и их переводы в случайном порядке. Кнопка «Перекрасить» выделяет полужирным шрифтом чётные строки.</p>
-    </div>
-    <section class="workspace">
-        <div class="controls">
-            <button class="button" id="create" type="button">Создать</button>
-            <button class="secondary-button" id="recolor" type="button">Перекрасить</button>
-        </div>
-        <div id="rand" aria-live="polite"></div>
-    </section>
+<main>
+    <h1>ЛР 4. DOM</h1>
+    <p>Вариант 2. Латинские высказывания и их переводы.</p>
+    <button id="create" type="button">Создать</button>
+    <button id="recolor" type="button">Перекрасить</button>
+    <div id="rand" aria-live="polite"></div>
 </main>
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <div class="brand"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Учебный сайт · 2026</small></span></div>
-        <p>Вёрстка и прототипирование сайтов · СПбПУ</p>
-        <a href="../index.html">На главную ↑</a>
-    </div>
-</footer>
+<footer>Верстка и прототипирование сайтов, 2026</footer>
 </body>
 </html>

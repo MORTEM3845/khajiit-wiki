@@ -121,7 +121,7 @@ function resetPuzzle() {
     board.classList.remove("assembled");
     board.querySelectorAll(".piece, .target").forEach(element => element.remove());
     message.textContent = "";
-    pieces = definitions.map((definition, index) => {
+    pieces = definitions.map(definition => {
         const target = document.createElement("div");
         target.className = "target " + definition.type;
         setGeometry(target, definition, definition.targetX, definition.targetY);
@@ -133,8 +133,6 @@ function resetPuzzle() {
         element.className = "piece " + definition.type;
         element.setAttribute("aria-label", definition.name);
         element.style.zIndex = 10 + definition.layer;
-        element.style.setProperty("--color", "#a9b69b");
-        element.style.setProperty("--order", index);
         const piece = { definition, element, x: definition.x, y: definition.y, angle: definition.angle, fixed: false };
         renderPiece(piece);
 

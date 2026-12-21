@@ -3,58 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Перетаскивание объектов — Лексикон</title>
+    <title>Лабораторная работа 5</title>
     <link rel="stylesheet" href="../assets/style.css">
     <link rel="stylesheet" href="drag.css">
     <script src="drag.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-    <div class="container header-inner">
-        <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Слова и природа</small></span></a>
-        <nav class="site-nav" aria-label="Основное меню">
-            <a href="../index.html">Главная</a>
-            <a href="css.html">Рисунок CSS</a>
-            <a href="flex.html">Flexbox</a>
-            <a href="dom.html">DOM</a>
-            <a href="drag.html" aria-current="page">Перетаскивание</a>
-            <a class="nav-game" href="../Game_Vinogradov_SmyslSlova/index.html">Игра</a>
-        </nav>
-    </div>
+<header>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Учебный сайт</a>
+    <nav aria-label="Меню">
+        <a href="../index.html">ЛР 1. Вёрстка</a>
+        <a href="../labs/css.html">ЛР 2. CSS</a>
+        <a href="../labs/flex.html">ЛР 3. Flexbox</a>
+        <a href="../labs/dom.html">ЛР 4. DOM</a>
+        <a href="../labs/drag.html" aria-current="page">ЛР 5. Перетаскивание</a>
+        <a href="../Game_Vinogradov_SmyslSlova/index.html">Курсовая работа</a>
+    </nav>
 </header>
-<main class="container">
-    <div class="page-heading">
-        <p class="eyebrow">Лабораторная работа 5 · Вариант 1</p>
-        <h1>Собери домик</h1>
-        <p class="lead">Перетащите шесть деталей в правую часть поля. Выберите деталь и поверните её на 90° кнопкой, правой кнопкой мыши или клавишей R.</p>
+<main>
+    <h1>ЛР 5. Перетаскивание объектов</h1>
+    <p>Вариант 1. Соберите домик. Перетаскивайте детали мышью, поворачивайте на 90° кнопкой, правой кнопкой мыши или клавишей R.</p>
+    <p id="count" aria-live="polite">Собрано 0 из 6 деталей</p>
+    <div class="puzzle-board" id="board" aria-label="Поле для сборки">
+        <div class="board-title board-title-left">Детали</div>
+        <div class="board-title board-title-right">Домик</div>
+        <div class="board-divider"></div>
     </div>
-    <section class="workspace puzzle-workspace" aria-labelledby="puzzle-title">
-        <div class="puzzle-header">
-            <h2 id="puzzle-title">Конструктор</h2>
-            <p id="count" aria-live="polite">Собрано 0 из 6 деталей</p>
-        </div>
-        <div class="puzzle-board" id="board" aria-label="Поле для сборки">
-            <div class="board-title board-title-left">Детали</div>
-            <div class="board-title board-title-right">Домик</div>
-            <div class="board-divider"></div>
-            <div class="ground"></div>
-            <div class="success-sun"></div>
-            <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="controls puzzle-controls">
-            <button type="button" class="button" id="rotate" disabled>↻ Повернуть на 90°</button>
-            <button type="button" class="secondary-button" id="reset">Начать заново</button>
-            <span class="note" id="selection">Выберите деталь</span>
-        </div>
-        <p class="puzzle-message" id="message" aria-live="polite"></p>
-    </section>
+    <p class="controls">
+        <button type="button" id="rotate" disabled>Повернуть на 90°</button>
+        <button type="button" id="reset">Начать заново</button>
+        <span id="selection">Выберите деталь</span>
+    </p>
+    <p id="message" aria-live="polite"></p>
 </main>
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <div class="brand"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Учебный сайт · 2026</small></span></div>
-        <p>Вёрстка и прототипирование сайтов · СПбПУ</p>
-        <a href="../index.html">На главную ↑</a>
-    </div>
-</footer>
+<footer>Верстка и прототипирование сайтов, 2026</footer>
 </body>
 </html>

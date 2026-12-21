@@ -3,64 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Смысл слова — Лексикон</title>
+    <title>Смысл слова</title>
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="game.css">
     <script src="common.js" defer></script>
     <script src="start.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-    <div class="container header-inner">
-        <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Слова и природа</small></span></a>
-        <nav class="site-nav" aria-label="Меню игры">
-            <a href="../index.html">На сайт</a>
-            <a href="index.html" aria-current="page">Начало</a>
-            <a href="rating.html">Рейтинг</a>
-        </nav>
-    </div>
+<header>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Учебный сайт</a>
+    <nav aria-label="Меню">
+        <a href="../index.html">На сайт</a>
+        <a href="index.html" aria-current="page">Начало игры</a>
+        <a href="rating.html">Рейтинг</a>
+    </nav>
 </header>
-<main class="container game-main">
-    <section class="start-layout">
-        <div class="start-copy">
-            <p class="eyebrow">Игровое приложение</p>
-            <h1>Смысл слова</h1>
-            <p class="lead">Найди смысловые связи между словами, помоги детёнышам найти взрослых животных и распредели животных по группам.</p>
-            <form class="start-form" id="start-form">
-                <label for="player-name">Имя игрока</label>
-                <input id="player-name" name="name" type="text" maxlength="24" placeholder="Например, Саша" required autocomplete="given-name">
-                <label for="palette">Цветовая палитра</label>
-                <select id="palette" name="palette">
-                    <option value="forest">Лесная</option>
-                    <option value="sand">Песочная</option>
-                    <option value="sea">Морская</option>
-                </select>
-                <button class="button" type="submit">Начать игру →</button>
-                <p class="note">Для прохождения уровня нужно решить не менее 3 из 4 заданий и набрать положительное количество баллов.</p>
-            </form>
-        </div>
-        <div class="start-art" aria-hidden="true">
-            <div class="art-cards"><div class="art-card art-first"><span>🐴</span>Лошадь</div><div class="art-card art-second"><span>🐾</span>Жеребёнок</div><div class="art-card art-third"><span>🐦</span>Птицы</div></div>
-            <span class="art-caption">У слов есть смысловые связи.</span>
-        </div>
-    </section>
-    <section class="level-cards" aria-label="Уровни игры">
-        <article class="level-card"><p class="eyebrow">Уровень 1 · 90 секунд</p><h2>Смысловая пара</h2><p>Двойным нажатием выберите подходящее слово.</p></article>
-        <article class="level-card"><p class="eyebrow">Уровень 2 · 75 секунд</p><h2>Путь домой</h2><p>Стрелками клавиатуры проведите детёныша к нужному взрослому животному.</p></article>
-        <article class="level-card"><p class="eyebrow">Уровень 3 · 65 секунд</p><h2>Собери группу</h2><p>Перетаскивайте карточки животных в подходящие категории.</p></article>
-    </section>
-    <section class="workspace demo-box">
-        <div>
-            <h2>Проверка уровней</h2>
-            <p class="note">Демонстрационный режим для проверки отдельных заданий. Результат демонстрации в рейтинг не записывается.</p>
-        </div>
-        <div class="controls">
-            <button type="button" class="secondary-button test-level" data-level="1">Уровень 1</button>
-            <button type="button" class="secondary-button test-level" data-level="2">Уровень 2</button>
-            <button type="button" class="secondary-button test-level" data-level="3">Уровень 3</button>
-        </div>
-    </section>
+<main>
+    <h1>Смысл слова</h1>
+    <form id="start-form">
+        <p><label for="player-name">Имя игрока:</label> <input id="player-name" name="name" type="text" maxlength="24" required></p>
+        <p><label for="palette">Цветовая палитра:</label>
+            <select id="palette" name="palette">
+                <option value="forest">Светлая</option>
+                <option value="sand">Песочная</option>
+                <option value="sea">Голубая</option>
+            </select>
+        </p>
+        <button type="submit">Начать игру</button>
+    </form>
+    <h2>Правила</h2>
+    <p>На каждом уровне 4 задания. Для перехода на следующий уровень нужно решить не менее 3 заданий правильно и набрать положительное количество баллов.</p>
+    <ol>
+        <li>Смысловая пара. Выберите слово двойным нажатием (90 секунд).</li>
+        <li>Путь домой. Стрелками проведите детёныша к взрослому животному (75 секунд).</li>
+        <li>Собери группу. Перетащите животных в нужные категории (65 секунд).</li>
+    </ol>
+    <h2>Проверка уровней</h2>
+    <p>Демонстрационный режим без записи результата в рейтинг.</p>
+    <button class="test-level" type="button" data-level="1">Уровень 1</button>
+    <button class="test-level" type="button" data-level="2">Уровень 2</button>
+    <button class="test-level" type="button" data-level="3">Уровень 3</button>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><span>Смысл слова · Учебный проект</span><a href="../index.html">На сайт ↑</a></div></footer>
+<footer>Курсовая работа. Смысл слова, 2026</footer>
 </body>
 </html>
+

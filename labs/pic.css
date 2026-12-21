@@ -1,11 +1,9 @@
-.css-workspace { text-align: center; }
 .drawing {
     position: relative;
     width: 200px;
     height: 200px;
-    margin: 30px auto;
     background: white;
-    box-shadow: 0 2px 6px #0005;
+    outline: 1px solid #ccc;
     overflow: hidden;
 }
 .drawing div { position: absolute; }

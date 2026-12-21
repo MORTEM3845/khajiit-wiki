@@ -10,26 +10,33 @@
     <script src="rating.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-    <div class="container header-inner">
-        <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Слова и природа</small></span></a>
-        <nav class="site-nav" aria-label="Меню игры"><a href="../index.html">На сайт</a><a href="index.html">Начало</a><a href="rating.html" aria-current="page">Рейтинг</a></nav>
-    </div>
+<header>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Учебный сайт</a>
+    <nav aria-label="Меню">
+        <a href="../index.html">На сайт</a>
+        <a href="index.html">Начало игры</a>
+        <a href="rating.html" aria-current="page">Рейтинг</a>
+    </nav>
 </header>
-<main class="container game-main">
-    <div class="page-heading"><p class="eyebrow">Результаты игроков</p><h1>Рейтинг</h1><p class="lead">Сравните результаты предыдущих игр или начните новое прохождение.</p></div>
-    <section class="workspace result-box" id="result" hidden><div><h2 id="result-title"></h2><p id="result-description"></p></div><strong id="result-score"></strong></section>
-    <section class="workspace">
-        <div class="rating-heading"><h2>Лучшие результаты</h2><a class="button" href="index.html">Новая игра</a></div>
-        <p class="note" id="rating-note"></p>
-        <div class="rating-scroll">
-            <table class="rating-table">
-                <thead><tr><th>Место</th><th>Игрок</th><th>Баллы</th><th>Уровни</th><th>Итог</th><th>Дата</th></tr></thead>
-                <tbody id="rating-body"></tbody>
-            </table>
-        </div>
+<main>
+    <h1>Рейтинг</h1>
+    <section id="result" hidden>
+        <h2 id="result-title"></h2>
+        <p id="result-description"></p>
+        <p>Итог: <strong id="result-score"></strong></p>
     </section>
+    <p id="rating-note"></p>
+    <div class="rating-scroll">
+        <table class="rating-table">
+            <thead>
+                <tr><th>Место</th><th>Игрок</th><th>Баллы</th><th>Уровни</th><th>Итог</th><th>Дата</th></tr>
+            </thead>
+            <tbody id="rating-body"></tbody>
+        </table>
+    </div>
+    <p><a href="index.html">Новая игра</a></p>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><span>Смысл слова · Учебный проект</span><a href="../index.html">На сайт ↑</a></div></footer>
+<footer>Курсовая работа. Смысл слова, 2026</footer>
 </body>
 </html>
+

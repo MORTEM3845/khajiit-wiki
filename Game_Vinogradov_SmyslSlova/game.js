@@ -325,8 +325,8 @@ class WordGame {
         document.querySelector("#summary-text").textContent = reason + " Верно: " + this.correct + " из 4. Баллы за уровень: " + this.levelScore + ".";
         const controls = document.querySelector("#summary-controls");
         controls.replaceChildren();
-        const makeButton = (text, action, primary = true) => {
-            const button = makeElement("button", primary ? "button" : "secondary-button", text);
+        const makeButton = (text, action) => {
+            const button = makeElement("button", "", text);
             button.type = "button";
             button.addEventListener("click", action);
             controls.append(button);
@@ -338,10 +338,10 @@ class WordGame {
                 this.totalAnswered = 0;
                 this.startLevel();
             });
-            makeButton("Вернуться к выбору", () => location.href = "index.html", false);
+            makeButton("Вернуться к выбору", () => location.href = "index.html");
         } else if (passed && this.level < 3) {
             makeButton("Следующий уровень →", () => { this.level++; this.startLevel(); });
-            makeButton("Завершить игру", () => this.finishGame(), false);
+            makeButton("Завершить игру", () => this.finishGame());
         } else {
             this.saveResult();
             makeButton("Посмотреть рейтинг →", () => this.finishGame());

@@ -11,38 +11,40 @@
     <script src="game.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-    <div class="container header-inner">
-        <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span><span>Лексикон<small>Слова и природа</small></span></a>
-        <nav class="site-nav" aria-label="Меню игры">
-            <a href="../index.html">На сайт</a><a href="index.html">Начало</a><a href="rating.html">Рейтинг</a>
-        </nav>
-    </div>
+<header>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Учебный сайт</a>
+    <nav aria-label="Меню">
+        <a href="../index.html">На сайт</a>
+        <a href="index.html">Начало игры</a>
+        <a href="rating.html">Рейтинг</a>
+    </nav>
 </header>
-<main class="container game-main">
-    <div class="game-heading">
-        <div><p class="eyebrow" id="level-number"></p><h1 id="level-name">Смысл слова</h1><p id="player-label" class="note"></p></div>
-        <button type="button" class="secondary-button" id="end-level">Завершить уровень</button>
-    </div>
-    <div class="game-stats" aria-label="Показатели игры">
-        <div><span>Баллы</span><strong id="score">0</strong></div>
-        <div><span>Верно</span><strong id="correct">0 / 4</strong></div>
-        <div><span>Раунд</span><strong id="round">1 / 4</strong></div>
-        <div><span>Время</span><strong id="time">90 с</strong></div>
+<main>
+    <p id="level-number"></p>
+    <h1 id="level-name">Смысл слова</h1>
+    <p id="player-label"></p>
+    <div class="game-stats">
+        <span>Баллы: <b id="score">0</b></span>
+        <span>Верно: <b id="correct">0 / 4</b></span>
+        <span>Раунд: <b id="round">1 / 4</b></span>
+        <span>Время: <b id="time">90 с</b></span>
     </div>
     <div class="time-track" aria-hidden="true"><div id="time-bar"></div></div>
-    <section class="workspace play-area">
-        <p id="question" class="question-text"></p>
-        <p id="instruction" class="note"></p>
+    <button type="button" id="end-level">Завершить уровень</button>
+
+    <section class="play-area">
+        <h2 id="question"></h2>
+        <p id="instruction"></p>
         <div id="field" aria-label="Игровое поле"></div>
         <p id="feedback" aria-live="polite"></p>
     </section>
-    <section class="workspace level-summary" id="summary" hidden>
+    <section id="summary" hidden>
         <h2 id="summary-title"></h2>
         <p id="summary-text"></p>
         <div class="controls" id="summary-controls"></div>
     </section>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><span>Смысл слова · Учебный проект</span><a href="../index.html">На сайт ↑</a></div></footer>
+<footer>Курсовая работа. Смысл слова, 2026</footer>
 </body>
 </html>
+
