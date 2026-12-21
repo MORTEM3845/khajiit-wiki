@@ -1,0 +1,100 @@
+.css-workspace { text-align: center; }
+.drawing {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 30px auto;
+    background: white;
+    box-shadow: 0 2px 6px #0005;
+    overflow: hidden;
+}
+.drawing div { position: absolute; }
+.dino-tail {
+    width: 86px;
+    height: 100px;
+    left: 8px;
+    top: 24px;
+    background: #95c72c;
+    clip-path: path("M 44 5 C 13 12 0 42 5 64 C 9 81 26 94 48 94 L 77 80 C 51 75 29 62 29 45 C 27 30 33 17 44 5 Z");
+}
+.dino-neck {
+    width: 42px;
+    height: 76px;
+    left: 104px;
+    top: 45px;
+    border-radius: 50% 50% 48% 45%;
+    background: #95c72c;
+    transform: rotate(35deg);
+}
+.dino-body {
+    width: 90px;
+    height: 65px;
+    left: 45px;
+    top: 76px;
+    border-radius: 53% 55% 48% 48%;
+    transform: rotate(10deg);
+    background: radial-gradient(ellipse at 68% 80%, #f4fbdc 3%, #cbe58b 32%, #a5ce49 57%, #8abb20 85%);
+}
+.dino-head {
+    width: 59px;
+    height: 46px;
+    left: 124px;
+    top: 36px;
+    background: #99c72a;
+    border-radius: 48% 50% 42% 42%;
+    transform: rotate(10deg);
+}
+.dino-horn {
+    width: 2px;
+    height: 17px;
+    top: -13px;
+    background: #86ad2b;
+    border-radius: 2px;
+    transform-origin: bottom;
+}
+.dino-horn-left { left: 19px; transform: rotate(-31deg); }
+.dino-horn-right { left: 29px; transform: rotate(8deg); }
+.dino-eye {
+    width: 7px;
+    height: 14px;
+    top: 5px;
+    border-radius: 50%;
+    background: #171d0c;
+}
+.dino-eye::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 3px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+}
+.dino-eye-left { left: 20px; }
+.dino-eye-right { left: 31px; }
+.dino-nostril { width: 5px; height: 5px; border-radius: 50%; background: #283e10; top: 25px; }
+.dino-nostril-left { right: 12px; }
+.dino-nostril-right { right: 5px; top: 22px; }
+.dino-mouth {
+    width: 35px;
+    height: 13px;
+    right: 0;
+    bottom: 1px;
+    border-bottom: 4px solid #d6dc21;
+    border-radius: 50%;
+    transform: rotate(-6deg);
+}
+.dino-tooth { width: 0; height: 0; border-top: 6px solid #e8df22; border-left: 4px solid transparent; border-right: 4px solid transparent; bottom: -3px; }
+.dino-tooth-one { right: 5px; }
+.dino-tooth-two { right: 15px; bottom: -4px; }
+.dino-tooth-three { right: 25px; }
+.dino-arm { width: 37px; height: 14px; border-radius: 12px; transform: rotate(23deg); }
+.dino-arm::after { content: ""; position: absolute; width: 13px; height: 20px; right: -1px; top: 2px; border-radius: 9px; background: inherit; transform: rotate(-10deg); }
+.dino-arm-back { background: #638e25; left: 121px; top: 100px; }
+.dino-arm-front { background: #7eaa31; left: 103px; top: 101px; }
+.dino-leg { width: 15px; height: 32px; border-radius: 8px; top: 132px; transform: rotate(11deg); }
+.dino-leg-back { left: 91px; background: #648e25; }
+.dino-leg-front { left: 69px; background: #82a82c; }
+.dino-foot { width: 31px; height: 16px; left: 6px; top: 19px; border-radius: 80% 80% 15% 15%; transform: rotate(-8deg); background: linear-gradient(90deg, #7a9c31, #c0d0a6 80%); }
+.dino-foot::after { content: ""; position: absolute; right: 5px; bottom: 0; height: 8px; width: 1px; background: #9fad84; transform: rotate(-10deg); }
