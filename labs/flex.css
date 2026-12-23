@@ -1,12 +1,10 @@
 .flex-picture {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
     width: 200px;
     height: 200px;
-    flex: 0 0 200px;
     padding: 0;
     background: white;
     border: 1px solid #d5dacd;
@@ -16,25 +14,98 @@
     cursor: pointer;
     font-family: Arial, sans-serif;
 }
-.flex-text { position: absolute; top: 10px; left: 0; right: 0; font-size: 19px; font-weight: bold; z-index: 3; visibility: hidden; }
-.flex-scene { position: relative; display: flex; flex: 1 1 100%; width: 100%; align-items: center; justify-content: center; }
-.flex-scene img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.boy { flex: 0 0 100%; }
-.boy-two, .boy-three { display: none; }
-.brick { position: absolute; inset: 0; opacity: 0; transform-origin: 60% 83%; transform: rotate(-65deg); transition: opacity 1.25s ease; z-index: 2; }
-.flex-picture:hover .boy-one { display: none; }
-.flex-picture:hover .boy-two { display: block; }
-.flex-picture:hover .question { visibility: visible; }
-.flex-picture:hover .brick { opacity: 1; }
-.flex-picture:active { animation: shake-horizontal .1s 9 alternate ease-in-out; }
-.flex-picture:active .boy-one, .flex-picture:active .boy-two { display: none; }
-.flex-picture:active .boy-three { display: block; }
-.flex-picture:active .question { visibility: hidden; }
-.flex-picture:active .answer { visibility: visible; }
-.flex-picture:active .brick { opacity: 1; animation: brick-flight 1.4s ease-out forwards; }
-@keyframes shake-horizontal { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+
+.flex-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.flex-text {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    font-size: 19px;
+    font-weight: bold;
+    z-index: 3;
+}
+
+/* Обычное состояние: видна только первая картинка. */
+.boy-two,
+.boy-three,
+.question,
+.answer {
+    display: none;
+}
+
+.brick {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform-origin: 60% 83%;
+    transform: rotate(-65deg);
+    transition: opacity 1.25s ease;
+    z-index: 2;
+}
+
+/* Наведение мыши. */
+.flex-picture:hover .boy-one {
+    display: none;
+}
+
+.flex-picture:hover .boy-two,
+.flex-picture:hover .question {
+    display: block;
+}
+
+.flex-picture:hover .brick {
+    opacity: 1;
+}
+
+/* Нажатие и удержание кнопки мыши. */
+.flex-picture:active {
+    animation: shake-horizontal .1s 9 alternate ease-in-out;
+}
+
+.flex-picture:active .boy-one,
+.flex-picture:active .boy-two,
+.flex-picture:active .question {
+    display: none;
+}
+
+.flex-picture:active .boy-three,
+.flex-picture:active .answer {
+    display: block;
+}
+
+.flex-picture:active .brick {
+    opacity: 1;
+    animation: brick-flight 1.4s ease-out forwards;
+}
+
+@keyframes shake-horizontal {
+    from {
+        transform: translateX(-3px);
+    }
+    to {
+        transform: translateX(3px);
+    }
+}
+
 @keyframes brick-flight {
-    0% { transform: translate(0, 0) rotate(-65deg); opacity: 1; }
-    55% { transform: translate(10px, -85px) rotate(270deg); opacity: 1; }
-    100% { transform: translate(105px, -150px) rotate(540deg); opacity: 0; }
+    0% {
+        transform: translate(0, 0) rotate(-65deg);
+        opacity: 1;
+    }
+    55% {
+        transform: translate(10px, -85px) rotate(270deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(105px, -150px) rotate(540deg);
+        opacity: 0;
+    }
 }

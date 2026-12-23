@@ -10,7 +10,7 @@ body[data-palette="sea"] { background: #eaf5ff; }
 .controls { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .word-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 500px; }
-.word-option { min-height: 45px; cursor: pointer; touch-action: manipulation; animation: appear var(--speed, .4s) both; }
+.word-option { min-height: 45px; cursor: pointer; touch-action: manipulation; }
 .word-option.good { background: #d3efce; }
 .word-option.bad { background: #ffd5d5; }
 
@@ -31,7 +31,7 @@ body[data-palette="sea"] { background: #eaf5ff; }
 .path-cell.wall { background: #aaa; }
 .path-cell.goal { background: #ffebba; }
 .animal-icon, .mover { font-size: 24px; }
-.mover { position: absolute; animation: appear var(--speed, .3s) both; }
+.mover { position: absolute; }
 .arrows { display: grid; grid-template-columns: repeat(3, 35px); gap: 3px; }
 .arrows button { min-height: 32px; }
 .arrows .up { grid-column: 2; }
@@ -40,7 +40,7 @@ body[data-palette="sea"] { background: #eaf5ff; }
 .arrows .right { grid-column: 3; }
 
 .animal-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 600px; margin-bottom: 12px; }
-.animal-card { min-height: 60px; cursor: grab; user-select: none; animation: appear var(--speed, .3s) both; }
+.animal-card { min-height: 60px; cursor: grab; user-select: none; }
 .animal-card span { display: block; font-size: 25px; }
 .animal-card.selected { outline: 2px solid #444; }
 .animal-card.placed { visibility: hidden; }
@@ -54,6 +54,7 @@ body[data-palette="sea"] { background: #eaf5ff; }
 .rating-table { border-collapse: collapse; }
 .rating-table th, .rating-table td { border: 1px solid #999; padding: 5px 8px; }
 .rating-table tr.current { background: #ffebba; }
+.word-option, .mover, .animal-card { animation: appear var(--speed, .4s) both; }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 480px) {

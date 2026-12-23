@@ -1,34 +1,126 @@
 .puzzle-board {
     position: relative;
-    width: min(100%, 760px);
+    width: 100%;
+    max-width: 760px;
     aspect-ratio: 760 / 360;
     border: 1px solid #888;
     overflow: hidden;
     touch-action: none;
 }
-.board-title { position: absolute; top: 3%; }
-.board-title-left { left: 3%; }
-.board-title-right { left: 53%; }
-.board-divider { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #888; }
 
-.piece, .target {
+.board-title {
+    position: absolute;
+    top: 3%;
+}
+
+.board-title-left {
+    left: 3%;
+}
+
+.board-title-right {
+    left: 53%;
+}
+
+.board-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px dashed #888;
+}
+
+/* Контуры и детали размещаются JavaScript внутри поля. */
+.target,
+.piece {
     position: absolute;
 }
-.target { border: 1px dashed #777; background: #eee; pointer-events: none; }
-.piece { border: 0; padding: 0; cursor: grab; background: transparent; touch-action: none; }
-.piece::before { content: ""; position: absolute; inset: 0; background: #aaa; }
-.piece.selected { outline: 2px dashed #333; outline-offset: 3px; }
-.piece.dragging { cursor: grabbing; }
-.piece.fixed { cursor: default; outline: 0; }
-.roof.piece::before, .roof.target { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.wall.piece::before { background: #d7ad72; border: 1px solid #79552f; }
-.roof.piece::before { background: #b94a36; }
-.door.piece::before { background: #705439; border: 1px solid #503b27; }
-.door.piece::after { content: ""; position: absolute; width: 12%; aspect-ratio: 1; background: #fff; top: 52%; right: 16%; border-radius: 50%; }
-.window.piece::before { background: linear-gradient(90deg, transparent 46%, #555 46% 54%, transparent 54%), linear-gradient(0deg,#c9e8ff 46%,#555 46% 54%,#c9e8ff 54%); border: 2px solid #555; }
-.chimney.piece::before { background: #a56e50; border: 1px solid #72503b; }
-#message { font-weight: bold; }
-.assembled .piece.fixed { animation: assembled 0.6s ease 3; }
+
+.target {
+    border: 1px dashed #777;
+    background: #eee;
+    pointer-events: none;
+}
+
+.piece {
+    border: 0;
+    padding: 0;
+    cursor: grab;
+    background: transparent;
+}
+
+.piece::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.piece.selected {
+    outline: 2px dashed #333;
+    outline-offset: 3px;
+}
+
+.piece.dragging {
+    cursor: grabbing;
+}
+
+.piece.fixed {
+    cursor: default;
+    outline: 0;
+}
+
+/* Фигуры домика из CSS. */
+.roof.piece::before,
+.roof.target {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.roof.piece::before {
+    background: #b94a36;
+}
+
+.wall.piece::before {
+    background: #d7ad72;
+    border: 1px solid #79552f;
+}
+
+.chimney.piece::before {
+    background: #a56e50;
+    border: 1px solid #72503b;
+}
+
+.door.piece::before {
+    background: #705439;
+    border: 1px solid #503b27;
+}
+
+/* Круглая дверная ручка. */
+.door.piece::after {
+    content: "";
+    position: absolute;
+    width: 12%;
+    aspect-ratio: 1;
+    background: #fff;
+    top: 52%;
+    right: 16%;
+    border-radius: 50%;
+}
+
+/* Две полосы образуют крест на окне. */
+.window.piece::before {
+    background:
+        linear-gradient(90deg, transparent 46%, #555 46% 54%, transparent 54%),
+        linear-gradient(0deg, #c9e8ff 46%, #555 46% 54%, #c9e8ff 54%);
+    border: 2px solid #555;
+}
+
+#message {
+    font-weight: bold;
+}
+
+.assembled .piece.fixed {
+    animation: assembled 0.6s ease 3;
+}
+
 @keyframes assembled {
     50% { filter: brightness(1.5); }
 }

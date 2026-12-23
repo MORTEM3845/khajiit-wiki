@@ -6,7 +6,12 @@
     outline: 1px solid #ccc;
     overflow: hidden;
 }
-.drawing div { position: absolute; }
+/* Каждую часть рисунка ставим по координатам left и top. */
+.drawing div {
+    position: absolute;
+}
+
+/* Хвост, шея и туловище. */
 .dino-tail {
     /* Изогнутый хвост получается из тени круглой фигуры. */
     width: 72px;
@@ -16,6 +21,7 @@
     border-radius: 50%;
     box-shadow: -20px 10px 0 #95c72c;
 }
+
 .dino-neck {
     width: 42px;
     height: 76px;
@@ -25,6 +31,7 @@
     background: #95c72c;
     transform: rotate(35deg);
 }
+
 .dino-body {
     width: 90px;
     height: 65px;
@@ -34,6 +41,8 @@
     transform: rotate(10deg);
     background: radial-gradient(ellipse at 68% 80%, #f4fbdc, #95c72c 80%);
 }
+
+/* Голова и мелкие детали. */
 .dino-head {
     width: 59px;
     height: 46px;
@@ -43,6 +52,7 @@
     border-radius: 48% 50% 42% 42%;
     transform: rotate(10deg);
 }
+
 .dino-horn {
     width: 2px;
     height: 17px;
@@ -51,8 +61,17 @@
     border-radius: 2px;
     transform-origin: bottom;
 }
-.dino-horn-left { left: 19px; transform: rotate(-31deg); }
-.dino-horn-right { left: 29px; transform: rotate(8deg); }
+
+.dino-horn-left {
+    left: 19px;
+    transform: rotate(-31deg);
+}
+
+.dino-horn-right {
+    left: 29px;
+    transform: rotate(8deg);
+}
+
 .dino-eye {
     width: 7px;
     height: 14px;
@@ -60,9 +79,8 @@
     border-radius: 50%;
     background: #171d0c;
 }
-.dino-eye::after {
-    content: "";
-    position: absolute;
+
+.dino-glint {
     left: 3px;
     top: 3px;
     width: 3px;
@@ -70,11 +88,32 @@
     border-radius: 50%;
     background: white;
 }
-.dino-eye-left { left: 20px; }
-.dino-eye-right { left: 31px; }
-.dino-nostril { width: 5px; height: 5px; border-radius: 50%; background: #283e10; top: 25px; }
-.dino-nostril-left { right: 12px; }
-.dino-nostril-right { right: 5px; top: 22px; }
+
+.dino-eye-left {
+    left: 20px;
+}
+
+.dino-eye-right {
+    left: 31px;
+}
+
+.dino-nostril {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #283e10;
+    top: 25px;
+}
+
+.dino-nostril-left {
+    right: 12px;
+}
+
+.dino-nostril-right {
+    right: 5px;
+    top: 22px;
+}
+
 .dino-mouth {
     width: 35px;
     height: 13px;
@@ -84,16 +123,92 @@
     border-radius: 50%;
     transform: rotate(-6deg);
 }
-.dino-tooth { width: 0; height: 0; border-top: 6px solid #e8df22; border-left: 4px solid transparent; border-right: 4px solid transparent; bottom: -3px; }
-.dino-tooth-one { right: 5px; }
-.dino-tooth-two { right: 15px; bottom: -4px; }
-.dino-tooth-three { right: 25px; }
-.dino-arm { width: 37px; height: 14px; border-radius: 12px; transform: rotate(23deg); }
-.dino-arm::after { content: ""; position: absolute; width: 13px; height: 20px; right: -1px; top: 2px; border-radius: 9px; background: inherit; transform: rotate(-10deg); }
-.dino-arm-back { background: #638e25; left: 121px; top: 100px; }
-.dino-arm-front { background: #7eaa31; left: 103px; top: 101px; }
-.dino-leg { width: 15px; height: 32px; border-radius: 8px; top: 132px; transform: rotate(11deg); }
-.dino-leg-back { left: 91px; background: #648e25; }
-.dino-leg-front { left: 69px; background: #82a82c; }
-.dino-foot { width: 31px; height: 16px; left: 6px; top: 19px; border-radius: 80% 80% 15% 15%; transform: rotate(-8deg); background: linear-gradient(90deg, #7a9c31, #c0d0a6 80%); }
-.dino-foot::after { content: ""; position: absolute; right: 5px; bottom: 0; height: 8px; width: 1px; background: #9fad84; transform: rotate(-10deg); }
+
+.dino-tooth {
+    width: 0;
+    height: 0;
+    border-top: 6px solid #e8df22;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    bottom: -3px;
+}
+
+.dino-tooth-one {
+    right: 5px;
+}
+
+.dino-tooth-two {
+    right: 15px;
+    bottom: -4px;
+}
+
+.dino-tooth-three {
+    right: 25px;
+}
+
+/* Лапы: общая форма, а у каждой свои цвет и координаты. */
+.dino-arm {
+    width: 37px;
+    height: 14px;
+    border-radius: 12px;
+    transform: rotate(23deg);
+}
+
+.dino-hand {
+    width: 13px;
+    height: 20px;
+    right: -1px;
+    top: 2px;
+    border-radius: 9px;
+    background: inherit;
+    transform: rotate(-10deg);
+}
+
+.dino-arm-back {
+    background: #638e25;
+    left: 121px;
+    top: 100px;
+}
+
+.dino-arm-front {
+    background: #7eaa31;
+    left: 103px;
+    top: 101px;
+}
+
+.dino-leg {
+    width: 15px;
+    height: 32px;
+    border-radius: 8px;
+    top: 132px;
+    transform: rotate(11deg);
+}
+
+.dino-leg-back {
+    left: 91px;
+    background: #648e25;
+}
+
+.dino-leg-front {
+    left: 69px;
+    background: #82a82c;
+}
+
+.dino-foot {
+    width: 31px;
+    height: 16px;
+    left: 6px;
+    top: 19px;
+    border-radius: 80% 80% 15% 15%;
+    transform: rotate(-8deg);
+    background: linear-gradient(90deg, #7a9c31, #c0d0a6 80%);
+}
+
+.dino-toe-line {
+    right: 5px;
+    bottom: 0;
+    height: 8px;
+    width: 1px;
+    background: #9fad84;
+    transform: rotate(-10deg);
+}

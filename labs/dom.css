@@ -1,5 +1,22 @@
-#rand p { margin: 8px 0; padding: 6px; }
-#rand span, #rand i { margin-left: 8px; }
-.class1 { background-color: #e0f0ff; }
-.class2 { background-color: #ffebcf; }
-.bold-row { font-weight: bold; }
+#rand p {
+    margin: 8px 0;
+    padding: 6px;
+}
+
+#rand span,
+#rand i {
+    margin-left: 8px;
+}
+
+/* Два чередующихся цвета строк. */
+.class1 {
+    background-color: #e0f0ff;
+}
+
+.class2 {
+    background-color: #ffebcf;
+}
+
+.bold-row {
+    font-weight: bold;
+}

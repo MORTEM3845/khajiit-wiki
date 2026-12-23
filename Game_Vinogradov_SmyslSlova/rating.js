@@ -3,11 +3,11 @@
 const params = new URLSearchParams(location.search);
 applyPalette(params.get("palette"));
 const recordId = params.get("id");
-let current = null;
+const records = GameStorage.load();
 let stored = true;
 
 if (recordId && params.has("score")) {
-    current = {
+    const current = {
         id: recordId,
         name: (params.get("name") || "Игрок").slice(0, 24),
         score: Number(params.get("score")) || 0,
@@ -18,25 +18,25 @@ if (recordId && params.has("score")) {
         date: params.get("date") || new Date().toISOString()
     };
     stored = GameStorage.save(current);
+    if (!records.some(record => record.id === recordId)) records.push(current);
     byId("result").hidden = false;
     byId("result-title").textContent = current.result === "Победа" ? "Поздравляем, " + current.name + "!" : "Игра завершена, " + current.name;
     byId("result-description").textContent = "Пройдено уровней: " + current.completed + " из 3. Верных ответов: " + current.correct + " из " + current.answered + ".";
     byId("result-score").textContent = current.score + " б.";
 }
 
-const records = GameStorage.load();
-if (current && !records.some(item => item.id === current.id)) records.push(current);
 records.sort((a, b) => b.score - a.score || b.completed - a.completed || a.date.localeCompare(b.date));
-const body = byId("rating-body");
-const note = byId("rating-note");
-note.textContent = !stored ? "Хранилище браузера недоступно. Текущий результат показан отдельно." :
-    records.length ? "Результаты сохраняются в этом браузере." : "Пока нет результатов. Начните первую игру.";
+let note = "Пока нет результатов. Начните первую игру.";
+if (records.length) note = "Результаты сохраняются в этом браузере.";
+if (!stored) note = "Хранилище браузера недоступно. Текущий результат показан отдельно.";
+byId("rating-note").textContent = note;
 
-records.forEach((record, index) => {
+for (let i = 0; i < records.length; i++) {
+    const record = records[i];
     const row = document.createElement("tr");
     if (record.id === recordId) row.classList.add("current");
     const date = new Date(record.date);
-    const fields = [index + 1, record.name, record.score, record.completed + " / 3", record.result, Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("ru-RU")];
-    fields.forEach(value => row.append(makeElement("td", "", String(value))));
-    body.append(row);
-});
+    const fields = [i + 1, record.name, record.score, record.completed + " / 3", record.result, Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("ru-RU")];
+    for (const value of fields) row.append(makeElement("td", "", String(value)));
+    byId("rating-body").append(row);
+}
