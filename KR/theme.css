@@ -12,21 +12,31 @@ header { border-bottom: 1px solid #bbb; }
 .logo {
     position: relative;
     display: inline-block;
-    width: 44px;
-    height: 44px;
-    border: 2px solid #333;
-    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: #d3ad79;
 }
-.logo::before, .logo::after {
+
+.logo::before {
     content: "";
     position: absolute;
-    top: 10px;
-    width: 13px;
-    height: 19px;
-    border: 2px solid #333;
+    inset: 0;
+    background: currentColor;
+    clip-path: path(evenodd, "M 6 8 Q 6 5 9 7 L 17 14 Q 24 11 31 14 L 39 7 Q 42 5 42 8 L 42 26 C 42 36 34 41 24 41 C 14 41 6 36 6 26 Z M 9 11 L 16.5 17 Q 24 14 31.5 17 L 39 11 L 39 26 C 39 34 32 38 24 38 C 16 38 9 34 9 26 Z");
 }
-.logo::before { left: 6px; transform: skewY(12deg); }
-.logo::after { right: 6px; transform: skewY(-12deg); }
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 15px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 13px 0 currentColor;
+}
 
 nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0; }
 nav a[aria-current="page"] { font-weight: bold; }
