@@ -1,3 +1,5 @@
+"use strict";
+
 const latin = [
     "Consuetudo est altera natura",
     "Nota bene",
@@ -47,9 +49,8 @@ function createPhrase() {
 }
 
 function recolor() {
-    for (let index = 1; index < container.children.length; index += 2) {
-        container.children[index].classList.add("bold-row");
-    }
+    document.documentElement.style.setProperty("--color-even", "#c20a78");
+    document.documentElement.style.setProperty("--weight-even", "bold");
 }
 
 document.getElementById("create").onclick = createPhrase;

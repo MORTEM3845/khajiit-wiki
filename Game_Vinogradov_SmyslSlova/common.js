@@ -1,18 +1,18 @@
 "use strict";
 
-class GameStorage {
-    static key = "lexicon-word-game-records";
+var GameStorage = {
+    key: "lexicon-word-game-records",
 
-    static load() {
+    load: function() {
         try {
             const records = JSON.parse(localStorage.getItem(GameStorage.key) || "[]");
             return Array.isArray(records) ? records : [];
         } catch {
             return [];
         }
-    }
+    },
 
-    static save(record) {
+    save: function(record) {
         try {
             const records = GameStorage.load();
             if (!records.some(item => item.id === record.id)) {
@@ -24,7 +24,7 @@ class GameStorage {
             return false;
         }
     }
-}
+};
 
 function byId(id) {
     return document.getElementById(id);

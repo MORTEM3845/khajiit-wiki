@@ -1,3 +1,5 @@
+"use strict";
+
 const board = document.getElementById("board");
 const rotateButton = document.getElementById("rotate");
 const resetButton = document.getElementById("reset");
@@ -84,34 +86,32 @@ function point(event) {
     };
 }
 
-function startDrag(event, piece) {
-    if (event.button !== 0 || piece.element.disabled || drag !== null) {
+function startDrag(piece, position, touchId) {
+    if (piece.element.disabled || drag !== null) {
         return;
     }
 
-    event.preventDefault();
     selectPiece(piece);
-    const mouse = point(event);
+    const mouse = point(position);
 
     drag = {
         piece: piece,
-        pointerId: event.pointerId,
+        touchId: touchId,
         dx: mouse.x - piece.x,
         dy: mouse.y - piece.y
     };
 
-    piece.element.setPointerCapture(event.pointerId);
     piece.element.classList.add("dragging");
     piece.element.style.zIndex = 20;
 }
 
-function moveDrag(event) {
-    if (drag === null || event.pointerId !== drag.pointerId) {
+function moveDrag(position) {
+    if (drag === null) {
         return;
     }
 
     const piece = drag.piece;
-    const mouse = point(event);
+    const mouse = point(position);
     let halfWidth = piece.w / 2;
     let halfHeight = piece.h / 2;
 
@@ -125,8 +125,8 @@ function moveDrag(event) {
     drawPiece(piece);
 }
 
-function endDrag(event) {
-    if (drag === null || event.pointerId !== drag.pointerId) {
+function endDrag() {
+    if (drag === null) {
         return;
     }
 
@@ -135,6 +135,19 @@ function endDrag(event) {
     piece.element.classList.remove("dragging");
     piece.element.style.zIndex = 10 + piece.layer;
     checkPlacement(piece);
+}
+
+function activeTouch(event) {
+    if (drag === null || drag.touchId === null) {
+        return null;
+    }
+
+    for (const touch of event.changedTouches) {
+        if (touch.identifier === drag.touchId) {
+            return touch;
+        }
+    }
+    return null;
 }
 
 function rotatePiece() {
@@ -179,18 +192,50 @@ for (const piece of pieces) {
     element.setAttribute("aria-label", piece.name);
     piece.element = element;
 
-    element.onpointerdown = function(event) {
-        startDrag(event, piece);
+    element.onmousedown = function(event) {
+        if (event.button === 0) {
+            event.preventDefault();
+            startDrag(piece, event, null);
+        }
     };
+    element.addEventListener("touchstart", function(event) {
+        event.preventDefault();
+        const touch = event.changedTouches[0];
+        startDrag(piece, touch, touch.identifier);
+    }, { passive: false });
     element.onfocus = function() {
         selectPiece(piece);
     };
     board.append(element);
 }
 
-board.onpointermove = moveDrag;
-board.onpointerup = endDrag;
-board.onpointercancel = endDrag;
+document.onmousemove = function(event) {
+    if (drag !== null && drag.touchId === null) {
+        moveDrag(event);
+    }
+};
+document.onmouseup = function(event) {
+    if (event.button === 0 && drag !== null && drag.touchId === null) {
+        endDrag();
+    }
+};
+
+document.addEventListener("touchmove", function(event) {
+    const touch = activeTouch(event);
+    if (touch !== null) {
+        event.preventDefault();
+        moveDrag(touch);
+    }
+}, { passive: false });
+
+function finishTouch(event) {
+    if (activeTouch(event) !== null) {
+        endDrag();
+    }
+}
+
+document.addEventListener("touchend", finishTouch);
+document.addEventListener("touchcancel", finishTouch);
 rotateButton.onclick = rotatePiece;
 resetButton.onclick = resetPuzzle;
 resetPuzzle();
