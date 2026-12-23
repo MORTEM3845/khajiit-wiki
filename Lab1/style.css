@@ -4,22 +4,14 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: Oswald;
-    src: url("fonts/Oswald.ttf") format("truetype");
-    font-weight: 200 700;
-    font-display: swap;
-}
-
-.khajiit-page main,
-.khajiit-page footer {
-    font-family: Oswald, sans-serif;
-    font-size: 18px;
-}
-
-.khajiit-page h1,
-.khajiit-page h2 {
-    font-family: Pelagiad, serif;
+:root {
+    --background: #24211d;
+    --text: #e5ddd0;
+    --heading: #f0e7d8;
+    --accent: #d3ad79;
+    --link: #7cbfd3;
+    --muted: #c1b4a3;
+    --border: #4d4438;
 }
 
 * {
@@ -29,26 +21,52 @@
 body {
     max-width: 1000px;
     margin: 16px auto;
-    padding: 0 12px;
-    background: #45494b;
-    color: #e8e6e1;
+    padding: 0 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+}
+
+h1,
+h2 {
+    color: var(--heading);
 }
 
 a {
-    color: #c2d5e0;
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #b4e1ee;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 header {
-    border-bottom: 1px solid #bbb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: inherit;
+    border-bottom: 1px solid var(--border);
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: inherit;
-    text-decoration: none;
-    font-weight: bold;
+    gap: 10px;
+    color: var(--heading);
+    font-family: Pelagiad, Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+}
+
+.brand:hover {
+    color: var(--accent);
 }
 
 .logo {
@@ -83,32 +101,59 @@ header {
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
+    gap: 8px 24px;
     margin: 12px 0;
 }
 
+nav a {
+    padding: 3px 0;
+    color: var(--muted);
+    font-size: 15px;
+    text-underline-offset: 5px;
+}
+
+nav a:hover {
+    color: var(--heading);
+    text-decoration: underline;
+}
+
 nav a[aria-current="page"] {
-    font-weight: bold;
+    color: var(--accent);
+    text-decoration: underline;
 }
 
 main {
-    margin: 20px 0;
+    margin: 28px 0 36px;
+}
+
+.khajiit-page h1 {
+    margin: 0 0 32px;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2.2vw, 25px);
+    font-weight: normal;
+    line-height: 1.45;
 }
 
 article {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     grid-template-areas:
         "image title"
         "image text";
-    column-gap: 16px;
-    margin-bottom: 32px;
-    border-top: 1px solid #c9b9a6;
-    padding-top: 16px;
+    column-gap: 24px;
+    margin-bottom: 26px;
+    border-top: 1px solid var(--border);
+    padding-top: 26px;
+}
+
+article:first-of-type {
+    border-top: 0;
+    padding-top: 0;
 }
 
 article:nth-of-type(even) {
-    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     grid-template-areas:
         "title image"
         "text image";
@@ -117,33 +162,45 @@ article:nth-of-type(even) {
 article > a {
     grid-area: image;
     position: relative;
+    display: block;
 }
 
 article img {
     position: absolute;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    padding: 3px;
+    border: 1px solid #806b51;
+    border-radius: 4px;
+    background: #302921;
 }
 
 article h2 {
     grid-area: title;
     margin-top: 0;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    font-family: Pelagiad, Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.2;
 }
 
 article p {
     grid-area: text;
-    line-height: 1.5;
+    line-height: 1.65;
     margin: 0;
 }
 
 footer {
-    border-top: 1px solid #bbb;
-    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    padding: 16px 0 0;
+    color: var(--muted);
+    font-size: 16px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 720px) {
     article,
     article:nth-of-type(even) {
         display: block;
@@ -152,8 +209,17 @@ footer {
     article img {
         position: static;
         height: auto;
-        max-width: 280px;
-        display: block;
-        margin: 0 0 6px;
+        max-width: 360px;
+        margin: 0 0 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        column-gap: 16px;
+    }
+
+    nav a {
+        font-size: 14px;
     }
 }

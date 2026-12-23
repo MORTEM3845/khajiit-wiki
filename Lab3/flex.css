@@ -98,11 +98,10 @@
         opacity: 1;
     }
     55% {
-        transform: translate(10px, -85px) rotate(270deg);
         opacity: 1;
     }
     100% {
-        transform: translate(105px, -150px) rotate(540deg);
+        transform: translate(105px, -40px) rotate(540deg);
         opacity: 0;
     }
 }
