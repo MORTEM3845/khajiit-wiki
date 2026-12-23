@@ -3,6 +3,7 @@
 var WordGame = function(params) {
     this.name = (params.get("name") || "Игрок").trim().slice(0, 24) || "Игрок";
     this.palette = applyPalette(params.get("palette"));
+    this.difficulty = normalizeDifficulty(params.get("difficulty"));
     this.demo = params.get("demo") === "1";
     this.level = 1;
     if (this.demo && [1, 2, 3].includes(Number(params.get("level")))) {
@@ -26,47 +27,53 @@ var WordGame = function(params) {
         this.startLevel();
     };
     byId("finish-game").onclick = () => this.finishGame();
-    byId("return-start").onclick = () => location.href = "index.html";
+    byId("return-start").onclick = () => location.href = "index.html?" + new URLSearchParams({ difficulty: this.difficulty });
     document.addEventListener("keydown", event => {
-        if (this.active && this.level === 2 && event.key.startsWith("Arrow")) {
+        if (this.active && this.level === 2 && arrowKeys.some(arrow => arrow.key === event.key)) {
             event.preventDefault();
-            this.movePath(event.key);
+            if (!event.repeat) this.pressArrow(event.key);
         }
     });
     this.startLevel();
 };
 
 WordGame.prototype.startLevel = function() {
-    this.settings = levelSettings[this.level - 1];
+    this.settings = { ...levelSettings[this.level - 1], ...difficultySettings[this.difficulty][this.level - 1] };
     this.questions = shuffle(this.settings.questions).slice(0, 4);
     this.index = 0;
     this.correct = 0;
     this.levelScore = 0;
+    this.correctTarget = this.settings.lengths ? this.settings.lengths.reduce((sum, length) => sum + length, 0) : 4;
     this.deadline = Date.now() + this.settings.time * 1000;
     this.active = true;
+    this.field.closest("main").classList.toggle("rhythm-mode", this.level === 2);
     byId("end-level").disabled = false;
     byId("summary").hidden = true;
     document.querySelector(".play-area").hidden = false;
     byId("level-number").textContent = "Уровень " + this.level + " из 3" + (this.demo ? " · демонстрация" : "");
     byId("level-name").textContent = this.settings.title;
-    byId("player-label").textContent = this.name + " · +" + this.settings.reward + " / −" + this.settings.penalty + " баллов за раунд";
+    byId("player-label").textContent = this.name + " · " + difficultyLabels[this.difficulty] + " сложность · +" + this.settings.reward + " / −" + this.settings.penalty + " баллов за " + (this.level === 2 ? "стрелку" : "раунд");
+    byId("correct-label").textContent = this.level === 2 ? "Попадания:" : "Верно:";
     this.field.style.setProperty("--speed", this.settings.animation);
     this.renderQuestion();
     this.tick();
-    this.timer = setInterval(() => this.tick(), 200);
+    this.timer = setInterval(() => this.tick(), this.level === 2 ? 40 : 200);
 };
 
 WordGame.prototype.tick = function() {
-    const left = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
+    const now = Date.now();
+    const left = Math.max(0, Math.ceil((this.deadline - now) / 1000));
     byId("time").textContent = left + " с";
     byId("time-bar").style.width = left / this.settings.time * 100 + "%";
     byId("time-bar").classList.toggle("warning", left <= 15);
     if (left === 0) this.finishLevel("Время уровня истекло.");
+    else if (this.level === 2) this.tickRhythm(now);
 };
 
 WordGame.prototype.updateStats = function() {
     byId("score").textContent = this.total;
-    byId("correct").textContent = this.correct + " / 4";
+    byId("level-score").textContent = this.levelScore + " / " + this.settings.target;
+    byId("correct").textContent = this.correct + " / " + this.correctTarget;
     byId("round").textContent = Math.min(this.index + 1, 4) + " / 4";
 };
 
@@ -77,20 +84,24 @@ WordGame.prototype.showFeedback = function(text, error = false) {
 
 WordGame.prototype.renderQuestion = function() {
     this.locked = false;
-    this.path = null;
+    this.rhythm = null;
     this.group = null;
     this.field.replaceChildren();
     this.showFeedback("");
     this.updateStats();
     const question = this.questions[this.index];
     if (this.level === 1) this.renderPairs(question);
-    else if (this.level === 2) this.renderPath(question);
+    else if (this.level === 2) this.renderRhythm(question);
     else this.renderGroups(question);
 };
 
 WordGame.prototype.answer = function(correct, explanation) {
     if (!this.active || this.locked) return;
-    this.locked = true;
+    this.recordAnswer(correct, explanation);
+    this.advanceRound();
+};
+
+WordGame.prototype.recordAnswer = function(correct, explanation) {
     const change = correct ? this.settings.reward : -this.settings.penalty;
     this.total += change;
     this.levelScore += change;
@@ -100,6 +111,11 @@ WordGame.prototype.answer = function(correct, explanation) {
         this.totalCorrect++;
     }
     this.showFeedback((correct ? "+" + change : "−" + this.settings.penalty) + " баллов. " + explanation, !correct);
+    this.updateStats();
+};
+
+WordGame.prototype.advanceRound = function() {
+    this.locked = true;
     this.index++;
     this.updateStats();
     this.transition = setTimeout(() => {
@@ -110,9 +126,14 @@ WordGame.prototype.answer = function(correct, explanation) {
 
 WordGame.prototype.renderPairs = function(question) {
     byId("question").textContent = question.question;
-    byId("instruction").textContent = "Дважды нажмите на нужное слово. С клавиатуры — Tab и Enter.";
+    byId("instruction").textContent = "Для ответа, дважды нажмите ЛКМ, или Enter.";
     const options = makeElement("div", "word-options");
-    for (const word of shuffle([question.answer, ...question.choices])) {
+    const choices = shuffle(question.choices).slice(0, this.settings.options - 1);
+    if (choices.length < this.settings.options - 1) {
+        const extra = pairQuestions.map(item => item.answer).filter(word => word !== question.answer && !question.choices.includes(word));
+        choices.push(shuffle(extra)[0]);
+    }
+    for (const word of shuffle([question.answer, ...choices])) {
         const button = makeElement("button", "word-option", word);
         const choose = () => {
             if (!this.active || this.locked) return;
@@ -133,69 +154,94 @@ WordGame.prototype.renderPairs = function(question) {
     this.field.append(options);
 };
 
-WordGame.prototype.renderPath = function(family) {
-    byId("question").textContent = "Помогите детёнышу («" + family.child + "») найти взрослое животное.";
-    byId("instruction").textContent = "Используйте стрелки на клавиатуре или кнопки. Обходите препятствия.";
-    const other = shuffle(animalFamilies.filter(item => item !== family)).slice(0, 2);
-    const destinations = shuffle([family, ...other]);
-    const targetRow = destinations.indexOf(family);
-    const wrongRows = [0, 1, 2].filter(row => row !== targetRow);
-    const blocked = [1 + Math.floor(Math.random() * 3) * 5, 3 + shuffle(wrongRows)[0] * 5];
-    const layout = makeElement("div", "path-layout");
-    const grid = makeElement("div", "path-grid");
-    const cells = [];
-    for (let i = 0; i < 15; i++) {
-        const cell = makeElement("div", "path-cell");
-        if (blocked.includes(i)) cell.classList.add("wall");
-        if (i % 5 === 4) {
-            const adult = destinations[Math.floor(i / 5)];
-            cell.classList.add("goal");
-            cell.append(makeElement("span", "animal-icon", adult.adultIcon), makeElement("span", "", adult.adult));
-        }
-        cells.push(cell);
-        grid.append(cell);
-    }
-    const start = Math.floor(Math.random() * 3) * 5;
-    const mover = makeElement("span", "mover", family.childIcon);
-    mover.setAttribute("aria-label", family.child);
-    cells[start].append(mover);
-    cells[start].classList.add("path");
-    this.path = { family, destinations, blocked, cells, position: start, mover };
+WordGame.prototype.renderRhythm = function(family) {
+    byId("question").textContent = family.child + " — " + family.adult;
+    byId("instruction").textContent = "Нажимайте стрелки по порядку на клавиатуре или кнопками, пока они зелёные. Раннее, неверное нажатие или пропуск — штраф.";
+    const layout = makeElement("div", "rhythm-layout");
+    const stage = makeElement("div", "rhythm-stage");
+    const sequence = makeElement("div", "rhythm-sequence");
+    const notes = Array.from({ length: this.settings.lengths[this.index] }, () => arrowKeys[Math.floor(Math.random() * arrowKeys.length)]);
+    const cells = notes.map(arrow => {
+        const cell = makeElement("div", "rhythm-note", arrow.symbol);
+        cell.setAttribute("aria-label", arrow.label);
+        return cell;
+    });
+    sequence.append(...cells);
+    const status = makeElement("p", "rhythm-status", "Приготовьтесь!");
+    const track = makeElement("div", "rhythm-track");
+    const bar = makeElement("div", "rhythm-bar");
+    track.append(bar);
     const arrows = makeElement("div", "arrows");
-    for (const [direction, key, symbol, label] of [
-        ["up", "ArrowUp", "↑", "Вверх"], ["left", "ArrowLeft", "←", "Влево"],
-        ["down", "ArrowDown", "↓", "Вниз"], ["right", "ArrowRight", "→", "Вправо"]
-    ]) {
-        const button = makeElement("button", direction, symbol);
-        button.setAttribute("aria-label", label);
-        button.onclick = () => this.movePath(key);
+    for (const arrow of arrowKeys) {
+        const button = makeElement("button", arrow.direction, arrow.symbol);
+        button.setAttribute("aria-label", arrow.label);
+        button.onclick = () => this.pressArrow(arrow.key);
         arrows.append(button);
     }
-    layout.append(grid, arrows);
+    stage.append(sequence, status, track);
+    layout.append(stage, arrows);
     this.field.append(layout);
+    const preparation = this.index === 0 ? 3000 : 1600;
+    this.rhythm = {
+        notes, cells, status, bar, position: 0, resolved: false,
+        startsAt: Date.now() + preparation, preparation, window: this.settings.windows[this.index]
+    };
+    this.tickRhythm(Date.now());
 };
 
-WordGame.prototype.movePath = function(key) {
-    if (!this.path || !this.active || this.locked) return;
-    const path = this.path;
-    const shift = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[key];
-    if (!shift) return;
-    const row = Math.floor(path.position / 5) + shift[0];
-    const column = path.position % 5 + shift[1];
-    if (row < 0 || row > 2 || column < 0 || column > 4) return;
-    const next = row * 5 + column;
-    if (path.blocked.includes(next)) {
-        this.showFeedback("На пути препятствие. Попробуйте обойти его.", true);
+WordGame.prototype.tickRhythm = function(now) {
+    const rhythm = this.rhythm;
+    if (!rhythm || !this.active || this.locked) return;
+    while (now >= rhythm.startsAt + rhythm.window) {
+        if (!rhythm.resolved) this.scoreArrow(false, "Стрелка пропущена.");
+        rhythm.position++;
+        if (rhythm.position === rhythm.notes.length) {
+            rhythm.status.textContent = "Последовательность завершена.";
+            rhythm.bar.style.width = "0%";
+            this.advanceRound();
+            return;
+        }
+        rhythm.startsAt += rhythm.window + this.settings.gap;
+        rhythm.preparation = this.settings.gap;
+        rhythm.resolved = false;
+    }
+    const ready = now >= rhythm.startsAt;
+    const cell = rhythm.cells[rhythm.position];
+    cell.classList.toggle("waiting", !rhythm.resolved && !ready);
+    cell.classList.toggle("ready", !rhythm.resolved && ready);
+    rhythm.bar.classList.toggle("waiting", !ready);
+    const fraction = ready ? (rhythm.startsAt + rhythm.window - now) / rhythm.window : (rhythm.startsAt - now) / rhythm.preparation;
+    rhythm.bar.style.width = Math.min(1, Math.max(0, fraction)) * 100 + "%";
+    if (rhythm.resolved) {
+        rhythm.status.textContent = "Ждите следующую стрелку.";
+    } else {
+        rhythm.status.textContent = ready ? "Нажимайте " + rhythm.notes[rhythm.position].symbol : "Приготовьтесь!";
+    }
+};
+
+WordGame.prototype.pressArrow = function(key) {
+    if (!this.active || this.locked || !this.rhythm) return;
+    const now = Date.now();
+    if (now >= this.deadline) {
+        this.finishLevel("Время уровня истекло.");
         return;
     }
-    path.position = next;
-    path.cells[next].classList.add("path");
-    path.cells[next].append(path.mover);
-    this.showFeedback("");
-    if (column === 4) {
-        const correct = path.destinations[row] === path.family;
-        this.answer(correct, correct ? "Детёныш нашёл родителя!" : "Нужное животное: " + path.family.adult + ".");
-    }
+    this.tickRhythm(now);
+    const rhythm = this.rhythm;
+    if (this.locked || rhythm.resolved) return;
+    if (now < rhythm.startsAt) this.scoreArrow(false, "Слишком рано!");
+    else if (key !== rhythm.notes[rhythm.position].key) this.scoreArrow(false, "Неверная стрелка.");
+    else this.scoreArrow(true, "Точное попадание!");
+    this.tickRhythm(now);
+};
+
+WordGame.prototype.scoreArrow = function(correct, explanation) {
+    const rhythm = this.rhythm;
+    rhythm.resolved = true;
+    const cell = rhythm.cells[rhythm.position];
+    cell.classList.remove("waiting", "ready");
+    cell.classList.add(correct ? "hit" : "miss");
+    this.recordAnswer(correct, explanation);
 };
 
 WordGame.prototype.renderGroups = function(question) {
@@ -216,7 +262,7 @@ WordGame.prototype.renderGroups = function(question) {
         };
         basket.onclick = () => this.placeAnimal(basket);
         baskets.append(basket);
-        for (const [name, icon] of shuffle(category.animals).slice(0, 2)) {
+        for (const [name, icon] of shuffle(category.animals).slice(0, this.settings.cardsPerGroup)) {
             const card = makeElement("button", "animal-card");
             card.append(makeElement("span", "", icon), document.createTextNode(name));
             card.dataset.category = category.name;
@@ -229,6 +275,7 @@ WordGame.prototype.renderGroups = function(question) {
             items.push(card);
         }
     }
+    this.group.total = items.length;
     cards.append(...shuffle(items));
     this.field.append(cards, baskets);
 };
@@ -256,8 +303,8 @@ WordGame.prototype.placeAnimal = function(basket) {
     basket.querySelector(".basket-items").append(makeElement("span", "", card.firstChild.textContent + " " + card.lastChild.textContent));
     this.group.selected = null;
     this.group.placed++;
-    this.showFeedback("Верно! Помещено " + this.group.placed + " из 4.");
-    if (this.group.placed === 4) {
+    this.showFeedback("Верно! Помещено " + this.group.placed + " из " + this.group.total + ".");
+    if (this.group.placed === this.group.total) {
         const correct = this.group.errors === 0;
         this.answer(correct, correct ? "Все животные распределены правильно!" : "Группы собраны, но в раунде были ошибки.");
     }
@@ -269,13 +316,13 @@ WordGame.prototype.finishLevel = function(reason) {
     this.locked = true;
     clearInterval(this.timer);
     clearTimeout(this.transition);
-    const passed = this.correct >= 3 && this.levelScore > 0;
+    const passed = this.levelScore >= this.settings.target && (this.level === 2 || this.correct >= 3);
     if (passed && !this.demo) this.completed++;
     byId("end-level").disabled = true;
     byId("summary").hidden = false;
     document.querySelector(".play-area").hidden = true;
     byId("summary-title").textContent = passed ? "Уровень пройден!" : "Уровень не пройден";
-    byId("summary-text").textContent = reason + " Верно: " + this.correct + " из 4. Баллы за уровень: " + this.levelScore + ".";
+    byId("summary-text").textContent = reason + " " + (this.level === 2 ? "Попаданий: " : "Верно: ") + this.correct + " из " + this.correctTarget + ". Баллы за уровень: " + this.levelScore + " из необходимых " + this.settings.target + ".";
     const next = passed && !this.demo && this.level < 3;
     byId("next-level").hidden = !next;
     byId("repeat-level").hidden = !this.demo;
@@ -288,7 +335,7 @@ WordGame.prototype.finishLevel = function(reason) {
 WordGame.prototype.saveResult = function() {
     if (this.savedResult) return this.savedResult;
     this.savedResult = {
-        id: this.id, name: this.name, score: this.total, completed: this.completed,
+        id: this.id, name: this.name, difficulty: this.difficulty, score: this.total, completed: this.completed,
         correct: this.totalCorrect, answered: this.totalAnswered, date: new Date().toISOString(),
         result: this.completed === 3 ? "Победа" : "Завершена"
     };

@@ -39,6 +39,12 @@ function byId(id) {
     return document.getElementById(id);
 }
 
+const difficultyLabels = { easy: "Лёгкая", normal: "Обычная", hard: "Сложная" };
+
+function normalizeDifficulty(value) {
+    return Object.hasOwn(difficultyLabels, value) ? value : "normal";
+}
+
 function applyPalette(value) {
     const palette = ["forest", "sand", "sea"].includes(value) ? value : "forest";
     document.body.dataset.palette = palette;

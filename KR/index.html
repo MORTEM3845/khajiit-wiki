@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Смысл слова | Khajiit Wiki</title>
-    <link rel="stylesheet" href="theme.css?v=cca77e5">
-    <link rel="stylesheet" href="game.css">
-    <script src="common.js" defer></script>
-    <script src="start.js" defer></script>
+    <link rel="stylesheet" href="../Lab1/style.css?v=3">
+    <script src="../Lab1/menu.js" defer></script>
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="game.css?v=3">
+    <script src="common.js?v=3" defer></script>
+    <script src="data.js?v=3" defer></script>
+    <script src="start.js?v=3" defer></script>
 </head>
 <body>
 <header>
@@ -22,22 +25,20 @@
     <h1>Смысл слова</h1>
     <form id="start-form">
         <p><label for="player-name">Имя игрока:</label> <input id="player-name" name="name" type="text" maxlength="24" required></p>
-        <p><label for="palette">Цветовая палитра:</label>
-            <select id="palette" name="palette">
-                <option value="forest">Светлая</option>
-                <option value="sand">Песочная</option>
-                <option value="sea">Голубая</option>
-            </select>
-        </p>
+        <p><label for="difficulty">Сложность:</label> <select id="difficulty" name="difficulty">
+            <option value="easy">Лёгкая</option>
+            <option value="normal" selected>Обычная</option>
+            <option value="hard">Сложная</option>
+        </select></p>
+        <p>Список мини-игр:</p>
+        <ol>
+            <li>Смысловая пара. Выберите слово двойным нажатием. <span id="pair-rules"></span>.</li>
+            <li>Ритм слов. Нажимайте стрелки по порядку, пока они подсвечены зелёным. <span id="rhythm-rules"></span>.</li>
+            <li>Собери группу. Перетащите животных в нужные категории. <span id="group-rules"></span>.</li>
+        </ol>
+        <p>На каждом уровне четыре раунда. В первом и третьем нужно также правильно выполнить не менее трёх заданий.</p>
         <button type="submit">Начать игру</button>
     </form>
-    <h2>Правила</h2>
-    <p>На каждом уровне 4 задания. Для перехода на следующий уровень нужно решить не менее 3 заданий правильно и набрать положительное количество баллов.</p>
-    <ol>
-        <li>Смысловая пара. Выберите слово двойным нажатием (90 секунд).</li>
-        <li>Путь домой. Стрелками проведите детёныша к взрослому животному (75 секунд).</li>
-        <li>Собери группу. Перетащите животных в нужные категории (65 секунд).</li>
-    </ol>
     <h2>Проверка уровней</h2>
     <p>Демонстрационный режим без записи результата в рейтинг.</p>
     <button class="test-level" type="button" data-level="1">Уровень 1</button>

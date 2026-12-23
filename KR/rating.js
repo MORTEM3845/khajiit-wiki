@@ -10,6 +10,7 @@ if (recordId && params.has("score")) {
     const current = {
         id: recordId,
         name: (params.get("name") || "Игрок").slice(0, 24),
+        difficulty: params.has("difficulty") ? normalizeDifficulty(params.get("difficulty")) : "",
         score: Number(params.get("score")) || 0,
         completed: Math.min(3, Math.max(0, Number(params.get("completed")) || 0)),
         correct: Number(params.get("correct")) || 0,
@@ -36,7 +37,8 @@ for (let i = 0; i < records.length; i++) {
     const row = document.createElement("tr");
     if (record.id === recordId) row.classList.add("current");
     const date = new Date(record.date);
-    const fields = [i + 1, record.name, record.score, record.completed + " / 3", record.result, Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("ru-RU")];
+    const difficulty = Object.hasOwn(difficultyLabels, record.difficulty) ? difficultyLabels[record.difficulty] : "—";
+    const fields = [i + 1, record.name, difficulty, record.score, record.completed + " / 3", record.result, Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("ru-RU")];
     for (const value of fields) row.append(makeElement("td", "", String(value)));
     byId("rating-body").append(row);
 }

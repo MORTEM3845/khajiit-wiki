@@ -21,6 +21,14 @@
     left: 53%;
 }
 
+@media (max-width: 600px) {
+    .board-title {
+        top: 1%;
+        font-size: clamp(9px, 2.5vw, 13px);
+        line-height: 1;
+    }
+}
+
 .board-divider {
     position: absolute;
     top: 0;
@@ -35,8 +43,8 @@
 }
 
 .target {
-    border: 1px dashed #777;
-    background: #eee;
+    border: 1px dashed #b3b5b6;
+    background: #737779;
     pointer-events: none;
 }
 
@@ -54,7 +62,7 @@
 }
 
 .piece.selected {
-    outline: 2px dashed #333;
+    outline: 2px dashed var(--accent);
     outline-offset: 3px;
 }
 
@@ -69,25 +77,45 @@
 
 .roof.piece::before,
 .roof.target {
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
 
 .roof.piece::before {
-    background: #b94a36;
+    background: #b96b46;
+    border: 1px solid #79442e;
+}
+
+.roof.piece::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 12%;
+    border: 1px solid #345a56;
+    background: #537f78;
 }
 
 .wall.piece::before {
-    background: #d7ad72;
+    background: #d9b477;
     border: 1px solid #79552f;
 }
 
-.chimney.piece::before {
-    background: #a56e50;
-    border: 1px solid #72503b;
+.moon.piece::before,
+.moon.target {
+    border-radius: 50%;
+    mask-image: radial-gradient(circle at 69% 29%, transparent 42%, #000 43%);
+}
+
+.moon.piece::before {
+    background: #e6bf67;
+}
+
+.door.piece::before,
+.door.target {
+    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
 }
 
 .door.piece::before {
-    background: #705439;
+    background: #744d36;
     border: 1px solid #503b27;
 }
 
@@ -96,27 +124,34 @@
     position: absolute;
     width: 12%;
     aspect-ratio: 1;
-    background: #fff;
+    background: #e6bf67;
     top: 52%;
     right: 16%;
     border-radius: 50%;
 }
 
+.window.piece::before,
+.window.target {
+    border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+}
+
 .window.piece::before {
     background:
-        linear-gradient(90deg, transparent 46%, #555 46% 54%, transparent 54%),
-        linear-gradient(0deg, #c9e8ff 46%, #555 46% 54%, #c9e8ff 54%);
-    border: 2px solid #555;
+        linear-gradient(90deg, transparent 46%, #6b4c35 46% 54%, transparent 54%),
+        linear-gradient(0deg, #9bc7bf 46%, #6b4c35 46% 54%, #9bc7bf 54%);
+    border: 2px solid #6b4c35;
+}
+
+.steps.piece::before,
+.steps.target {
+    clip-path: polygon(7% 0, 93% 0, 93% 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, 7% 50%);
+}
+
+.steps.piece::before {
+    background: linear-gradient(#bb9568 50%, #97734f 50%);
 }
 
 #message {
     font-weight: bold;
-}
-
-.assembled .piece.fixed {
-    animation: assembled 0.6s ease 3;
-}
-
-@keyframes assembled {
-    50% { filter: brightness(1.5); }
+    color: #a3d79a;
 }

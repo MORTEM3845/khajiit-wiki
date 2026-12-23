@@ -1,5 +1,5 @@
 #rand p {
-    margin: 8px 0;
+    margin: 0;
     padding: 6px;
     color: #382d26;
 }
@@ -15,8 +15,4 @@
 
 .class2 {
     background-color: #ffebcf;
-}
-
-#rand.bold-even p:nth-child(even) {
-    font-weight: bold;
 }

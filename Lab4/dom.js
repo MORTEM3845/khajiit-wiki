@@ -1,55 +1,42 @@
 "use strict";
 
 const latin = [
-    "Consuetudo est altera natura",
-    "Nota bene",
-    "Nulla calamitas sola",
-    "Per aspera ad astra"
+    "Tandem evigilavisti",
+    "Via tua te ad calidas arenas ducat",
+    "Khajiit merces habet, si nummos habes",
+    "Olim et ego pericula quaerebam, sicut tu. Tum sagitta genu meum vulneravit"
 ];
 const russian = [
-    "Привычка - вторая натура",
-    "Заметьте хорошо!",
-    "Беда не приходит одна",
-    "Через тернии к звёздам"
+    "Наконец-то ты очнулся",
+    "Пусть твоя дорога приведёт тебя к тёплым пескам",
+    "У каджита есть товар, если у тебя есть монеты",
+    "Я тоже когда-то искал приключений, как и ты. А потом мне прострелили колено"
 ];
 
-const remaining = [0, 1, 2, 3];
 const container = document.getElementById("rand");
 
 function createPhrase() {
-    if (remaining.length === 0) {
+    if (latin.length === 0) {
         alert("Фразы закончились");
         return;
     }
 
-    const position = Math.floor(Math.random() * remaining.length);
-    const phraseIndex = remaining[position];
-    remaining.splice(position, 1);
-
+    const index = Math.floor(Math.random() * latin.length);
     const number = container.children.length;
     const row = document.createElement("p");
     row.id = "phrase" + number;
-    if (number % 2 === 0) {
-        row.className = "class2";
-    } else {
-        row.className = "class1";
-    }
-
-    const label = document.createElement("u");
-    label.textContent = "n=" + number;
-
-    const original = document.createElement("i");
-    original.textContent = '"' + latin[phraseIndex] + '"';
-
-    const translation = document.createElement("span");
-    translation.textContent = '"' + russian[phraseIndex] + '"';
-
-    row.append(label, original, translation);
+    row.className = number % 2 === 0 ? "class2" : "class1";
+    row.innerHTML = `<u>n=${number}</u><i>"${latin[index]}"</i><span>"${russian[index]}"</span>`;
     container.append(row);
+
+    latin.splice(index, 1);
+    russian.splice(index, 1);
 }
 
 function recolor() {
-    container.classList.add("bold-even");
+    for (let i = 1; i < container.children.length; i += 2) {
+        container.children[i].style.fontWeight = "bold";
+    }
 }
 
 document.getElementById("create").onclick = createPhrase;

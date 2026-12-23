@@ -1,76 +1,39 @@
-@font-face {
-    font-family: Pelagiad;
-    src: url("../Lab1/fonts/Pelagiad.ttf") format("truetype");
-    font-display: swap;
-}
-
-* { box-sizing: border-box; }
-
 body {
-    max-width: 1000px;
-    margin: 16px auto;
-    padding: 0 12px;
+    color-scheme: dark;
 }
 
-a { color: #246f85; text-decoration: none; }
-a:hover { color: #144f66; }
-a:focus-visible { outline: 2px solid #246f85; outline-offset: 3px; }
-
-header { border-bottom: 1px solid #bbb; }
-.brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: inherit;
-    font-family: Pelagiad, Georgia, serif;
-    font-size: 26px;
-    font-weight: normal;
+body[data-palette="sand"] {
+    --background: #3b2e20;
+    --surface: #493725;
+    --border: #66503a;
+    --control-border: #a1835d;
+    --control-hover: #66503a;
+    --accent: #efd0a0;
 }
 
-.brand:hover { color: #704d22; }
-
-.logo {
-    position: relative;
-    display: inline-block;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    color: #d3ad79;
+body[data-palette="sea"] {
+    --background: #202a33;
+    --surface: #293b47;
+    --border: #405563;
+    --control-border: #718e9f;
+    --control-hover: #405563;
+    --accent: #a7d6e7;
 }
 
-.logo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: currentColor;
-    clip-path: path(evenodd, "M 6 8 Q 6 5 9 7 L 17 14 Q 24 11 31 14 L 39 7 Q 42 5 42 8 L 42 26 C 42 36 34 41 24 41 C 14 41 6 36 6 26 Z M 9 11 L 16.5 17 Q 24 14 31.5 17 L 39 11 L 39 26 C 39 34 32 38 24 38 C 16 38 9 34 9 26 Z");
+input,
+select {
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--control-border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--heading);
+    font: inherit;
 }
 
-.logo::after {
-    content: "";
-    position: absolute;
-    top: 24px;
-    left: 15px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: currentColor;
-    box-shadow: 13px 0 currentColor;
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
-
-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0; }
-
-nav a {
-    padding: 3px 0;
-    color: #665b50;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 15px;
-    text-underline-offset: 5px;
-}
-
-nav a:hover { color: #352c24; text-decoration: underline; }
-nav a[aria-current="page"] { color: #704d22; text-decoration: underline; }
-
-main { margin: 20px 0; }
-footer { border-top: 1px solid #bbb; padding-top: 8px; }
 

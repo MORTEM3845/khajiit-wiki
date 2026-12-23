@@ -3,25 +3,25 @@
 const board = document.getElementById("board");
 const rotateButton = document.getElementById("rotate");
 const resetButton = document.getElementById("reset");
-const count = document.getElementById("count");
-const selection = document.getElementById("selection");
 const message = document.getElementById("message");
 
 const boardWidth = 760;
 const boardHeight = 360;
 
 const pieces = [
-    { name: "Дымоход", type: "chimney", w: 30, h: 72, startX: 345, startY: 170, startAngle: 90, targetX: 635, targetY: 83, layer: 1 },
-    { name: "Стена", type: "wall", w: 168, h: 122, startX: 268, startY: 105, startAngle: 180, targetX: 575, targetY: 211, layer: 2 },
-    { name: "Крыша", type: "roof", w: 196, h: 98, startX: 86, startY: 145, startAngle: 90, targetX: 575, targetY: 113, layer: 3 },
-    { name: "Дверь", type: "door", w: 42, h: 68, startX: 90, startY: 300, startAngle: 270, targetX: 575, targetY: 238, layer: 4 },
-    { name: "Левое окно", type: "window", w: 38, h: 38, startX: 205, startY: 265, startAngle: 90, targetX: 526, targetY: 195, layer: 5 },
-    { name: "Правое окно", type: "window", w: 38, h: 38, startX: 289, startY: 299, startAngle: 270, targetX: 624, targetY: 195, layer: 6 }
+    { name: "Стена", type: "wall", w: 166, h: 116, startX: 250, startY: 112, startAngle: 180, targetX: 570, targetY: 219, layer: 1 },
+    { name: "Купол", type: "roof", w: 200, h: 96, startX: 106, startY: 150, startAngle: 90, targetX: 570, targetY: 117, layer: 2 },
+    { name: "Полумесяц", type: "moon", w: 38, h: 38, startX: 215, startY: 310, startAngle: 180, targetX: 570, targetY: 50, layer: 3 },
+    { name: "Арочная дверь", type: "door", w: 46, h: 76, startX: 88, startY: 306, startAngle: 270, targetX: 570, targetY: 237, layer: 4 },
+    { name: "Левое окно", type: "window", w: 32, h: 42, startX: 190, startY: 227, startAngle: 90, targetX: 520, targetY: 211, layer: 5 },
+    { name: "Правое окно", type: "window", w: 32, h: 42, startX: 271, startY: 227, startAngle: 270, targetX: 620, targetY: 211, layer: 6 },
+    { name: "Ступени", type: "steps", w: 184, h: 16, startX: 350, startY: 253, startAngle: 90, targetX: 570, targetY: 282, layer: 7 }
 ];
 
 let selected = null;
 let drag = null;
 let placed = 0;
+let successTimer = null;
 
 function draw(element, piece, x, y, angle) {
     element.style.width = piece.w / boardWidth * 100 + "%";
@@ -41,23 +41,27 @@ function selectPiece(piece) {
     }
     selected = piece;
 
-    if (selected === null) {
-        rotateButton.disabled = true;
-        selection.textContent = "Выберите деталь";
-    } else {
-        rotateButton.disabled = false;
-        selection.textContent = "Выбрано: " + piece.name;
+    rotateButton.disabled = selected === null;
+    if (selected !== null) {
         piece.element.classList.add("selected");
     }
 }
 
-function showCount() {
-    count.textContent = "Собрано " + placed + " из " + pieces.length + " деталей";
+function showSuccess() {
+    const text = "Отлично! Домик каджита собран правильно";
+    let marks = 3;
+    message.textContent = text + "!!!";
 
-    if (placed === pieces.length) {
-        board.classList.add("assembled");
-        message.textContent = "Отлично! Домик собран правильно.";
-    }
+    successTimer = setInterval(function() {
+        marks--;
+        if (marks === 0) {
+            message.textContent = "";
+            clearInterval(successTimer);
+            successTimer = null;
+        } else {
+            message.textContent = text + "!".repeat(marks);
+        }
+    }, 700);
 }
 
 function checkPlacement(piece) {
@@ -75,7 +79,10 @@ function checkPlacement(piece) {
     piece.element.style.zIndex = piece.layer;
     selectPiece(null);
     placed++;
-    showCount();
+
+    if (placed === pieces.length) {
+        showSuccess();
+    }
 }
 
 function point(event) {
@@ -164,8 +171,9 @@ function resetPuzzle() {
     drag = null;
     selectPiece(null);
     placed = 0;
+    clearInterval(successTimer);
+    successTimer = null;
     message.textContent = "";
-    board.classList.remove("assembled");
 
     for (const piece of pieces) {
         piece.x = piece.startX;
@@ -176,8 +184,6 @@ function resetPuzzle() {
         piece.element.style.zIndex = 10 + piece.layer;
         drawPiece(piece);
     }
-
-    showCount();
 }
 
 for (const piece of pieces) {
@@ -236,6 +242,11 @@ function finishTouch(event) {
 
 document.addEventListener("touchend", finishTouch);
 document.addEventListener("touchcancel", finishTouch);
+document.addEventListener("keydown", function(event) {
+    if (event.code === "KeyR" && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        rotatePiece();
+    }
+});
 rotateButton.onclick = rotatePiece;
 resetButton.onclick = resetPuzzle;
 resetPuzzle();

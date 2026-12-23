@@ -16,15 +16,15 @@ const pairQuestions = [
 ];
 
 const animalFamilies = [
-    { child: "Щенок", childIcon: "🐶", adult: "Собака", adultIcon: "🐕" },
-    { child: "Котёнок", childIcon: "🐱", adult: "Кошка", adultIcon: "🐈" },
-    { child: "Жеребёнок", childIcon: "🐴", adult: "Лошадь", adultIcon: "🐎" },
-    { child: "Телёнок", childIcon: "🐮", adult: "Корова", adultIcon: "🐄" },
-    { child: "Утёнок", childIcon: "🐤", adult: "Утка", adultIcon: "🦆" },
-    { child: "Ягнёнок", childIcon: "🐑", adult: "Овца", adultIcon: "🐏" },
-    { child: "Козлёнок", childIcon: "🐐", adult: "Коза", adultIcon: "🐐" },
-    { child: "Лисёнок", childIcon: "🦊", adult: "Лиса", adultIcon: "🦊" },
-    { child: "Медвежонок", childIcon: "🐻", adult: "Медведь", adultIcon: "🐻" }
+    { child: "Щенок", adult: "Собака" },
+    { child: "Котёнок", adult: "Кошка" },
+    { child: "Жеребёнок", adult: "Лошадь" },
+    { child: "Телёнок", adult: "Корова" },
+    { child: "Утёнок", adult: "Утка" },
+    { child: "Ягнёнок", adult: "Овца" },
+    { child: "Козлёнок", adult: "Коза" },
+    { child: "Лисёнок", adult: "Лиса" },
+    { child: "Медвежонок", adult: "Медведь" }
 ];
 
 const groups = [
@@ -45,8 +45,8 @@ const groups = [
         { name: "Наземные", animals: [["Слон","🐘"],["Зебра","🦓"],["Лев","🦁"],["Лошадь","🐎"]] }
     ] },
     { question: "Разделите птиц на домашних и диких.", categories: [
-        { name: "Домашние", animals: [["Петух","🐓"],["Курица","🐔"],["Индейка","🦃"]] },
-        { name: "Дикие", animals: [["Орёл","🦅"],["Сова","🦉"],["Фламинго","🦩"]] }
+        { name: "Домашние", animals: [["Петух","🐓"],["Курица","🐔"],["Индейка","🦃"],["Гусь","🪿"]] },
+        { name: "Дикие", animals: [["Орёл","🦅"],["Сова","🦉"],["Фламинго","🦩"],["Ворона","🐦‍⬛"]] }
     ] },
     { question: "Разделите животных на насекомых и рыб.", categories: [
         { name: "Насекомые", animals: [["Бабочка","🦋"],["Пчела","🐝"],["Божья коровка","🐞"],["Кузнечик","🦗"]] },
@@ -55,7 +55,32 @@ const groups = [
 ];
 
 const levelSettings = [
-    { title: "Смысловая пара", time: 90, reward: 10, penalty: 4, animation: ".5s", questions: pairQuestions },
-    { title: "Путь домой", time: 75, reward: 20, penalty: 7, animation: ".35s", questions: animalFamilies },
-    { title: "Собери группу", time: 65, reward: 30, penalty: 10, animation: ".22s", questions: groups }
+    { title: "Смысловая пара", reward: 10, penalty: 4, animation: ".5s", questions: pairQuestions },
+    { title: "Ритм слов", reward: 5, penalty: 3, animation: ".35s", questions: animalFamilies },
+    { title: "Собери группу", reward: 30, penalty: 10, animation: ".22s", questions: groups }
+];
+
+const difficultySettings = {
+    easy: [
+        { time: 100, target: 20, options: 3 },
+        { time: 85, target: 40, lengths: [3, 4, 4, 5], windows: [1700, 1550, 1400, 1250], gap: 450 },
+        { time: 75, target: 70, cardsPerGroup: 2 }
+    ],
+    normal: [
+        { time: 90, target: 25, options: 4 },
+        { time: 75, target: 65, lengths: [4, 5, 5, 6], windows: [1250, 1100, 950, 800], gap: 350 },
+        { time: 65, target: 75, cardsPerGroup: 3 }
+    ],
+    hard: [
+        { time: 80, target: 35, options: 5 },
+        { time: 65, target: 90, lengths: [5, 6, 6, 7], windows: [950, 800, 675, 550], gap: 250 },
+        { time: 55, target: 100, cardsPerGroup: 4 }
+    ]
+};
+
+const arrowKeys = [
+    { key: "ArrowUp", symbol: "↑", direction: "up", label: "Вверх" },
+    { key: "ArrowLeft", symbol: "←", direction: "left", label: "Влево" },
+    { key: "ArrowDown", symbol: "↓", direction: "down", label: "Вниз" },
+    { key: "ArrowRight", symbol: "→", direction: "right", label: "Вправо" }
 ];
