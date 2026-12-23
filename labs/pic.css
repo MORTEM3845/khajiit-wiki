@@ -6,14 +6,11 @@
     outline: 1px solid #ccc;
     overflow: hidden;
 }
-/* Каждую часть рисунка ставим по координатам left и top. */
 .drawing div {
     position: absolute;
 }
 
-/* Хвост, шея и туловище. */
 .dino-tail {
-    /* Изогнутый хвост получается из тени круглой фигуры. */
     width: 72px;
     height: 83px;
     left: 24px;
@@ -42,7 +39,6 @@
     background: radial-gradient(ellipse at 68% 80%, #f4fbdc, #95c72c 80%);
 }
 
-/* Голова и мелкие детали. */
 .dino-head {
     width: 59px;
     height: 46px;
@@ -146,7 +142,6 @@
     right: 25px;
 }
 
-/* Лапы: общая форма, а у каждой свои цвет и координаты. */
 .dino-arm {
     width: 37px;
     height: 14px;

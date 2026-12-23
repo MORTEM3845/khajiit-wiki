@@ -89,7 +89,6 @@ class WordGame {
         else this.renderGroups(question);
     }
 
-    // После ответа начисляем баллы и переходим к следующему заданию.
     answer(correct, explanation) {
         if (!this.active || this.locked) return;
         this.locked = true;
@@ -110,7 +109,6 @@ class WordGame {
         }, 750 - this.level * 100);
     }
 
-    // Уровень 1. Выбор правильного слова двойным нажатием.
     renderPairs(question) {
         byId("question").textContent = question.question;
         byId("instruction").textContent = "Дважды нажмите на нужное слово. С клавиатуры — Tab и Enter.";
@@ -136,7 +134,6 @@ class WordGame {
         this.field.append(options);
     }
 
-    // Уровень 2. Поле из 15 клеток, три цели и два препятствия.
     renderPath(family) {
         byId("question").textContent = "Помогите детёнышу («" + family.child + "») найти взрослое животное.";
         byId("instruction").textContent = "Используйте стрелки на клавиатуре или кнопки. Обходите препятствия.";
@@ -151,7 +148,6 @@ class WordGame {
         for (let i = 0; i < 15; i++) {
             const cell = makeElement("div", "path-cell");
             if (blocked.includes(i)) cell.classList.add("wall");
-            // В последней колонке размещаются взрослые животные.
             if (i % 5 === 4) {
                 const adult = destinations[Math.floor(i / 5)];
                 cell.classList.add("goal");
@@ -203,7 +199,6 @@ class WordGame {
         }
     }
 
-    // Уровень 3. Четыре карточки перемещаются в две группы.
     renderGroups(question) {
         byId("question").textContent = question.question;
         byId("instruction").textContent = "Перетащите каждую карточку в нужную группу или выберите её и нажмите на группу.";

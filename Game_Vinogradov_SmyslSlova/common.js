@@ -1,6 +1,5 @@
 "use strict";
 
-// Общие функции в трёх страницах игры.
 class GameStorage {
     static key = "lexicon-word-game-records";
 
@@ -39,7 +38,6 @@ function applyPalette(value) {
 
 function shuffle(items) {
     const result = items.slice();
-    // Переставляем элементы случайным образом.
     for (let i = result.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const temp = result[i];

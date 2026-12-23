@@ -8,7 +8,6 @@ const message = document.getElementById("message");
 const boardWidth = 760;
 const boardHeight = 360;
 
-// Для каждой детали задаём размер, начальное положение и место в домике.
 const pieces = [
     { name: "Дымоход", type: "chimney", w: 30, h: 72, startX: 345, startY: 170, startAngle: 90, targetX: 635, targetY: 83, layer: 1 },
     { name: "Стена", type: "wall", w: 168, h: 122, startX: 268, startY: 105, startAngle: 180, targetX: 575, targetY: 211, layer: 2 },
@@ -22,7 +21,6 @@ let selected = null;
 let drag = null;
 let placed = 0;
 
-// Переводим координаты в проценты, чтобы поле помещалось на узком экране.
 function draw(element, piece, x, y, angle) {
     element.style.width = piece.w / boardWidth * 100 + "%";
     element.style.height = piece.h / boardHeight * 100 + "%";
@@ -61,7 +59,6 @@ function showCount() {
 }
 
 function checkPlacement(piece) {
-    // Деталь закрепляется рядом с нужной точкой только при угле 0°.
     const distance = Math.hypot(piece.x - piece.targetX, piece.y - piece.targetY);
     if (distance > 23 || piece.angle !== 0) {
         return;
@@ -79,7 +76,6 @@ function checkPlacement(piece) {
     showCount();
 }
 
-// Координаты мыши или касания внутри уменьшенного поля.
 function point(event) {
     const rect = board.getBoundingClientRect();
     return {
@@ -97,7 +93,6 @@ function startDrag(event, piece) {
     selectPiece(piece);
     const mouse = point(event);
 
-    // Запоминаем расстояние от указателя до центра детали.
     drag = {
         piece: piece,
         pointerId: event.pointerId,
@@ -120,13 +115,11 @@ function moveDrag(event) {
     let halfWidth = piece.w / 2;
     let halfHeight = piece.h / 2;
 
-    // При повороте на 90° ширина и высота меняются местами.
     if (piece.angle === 90 || piece.angle === 270) {
         halfWidth = piece.h / 2;
         halfHeight = piece.w / 2;
     }
 
-    // Не даём детали выйти за границы поля.
     piece.x = Math.max(halfWidth, Math.min(boardWidth - halfWidth, mouse.x - drag.dx));
     piece.y = Math.max(halfHeight, Math.min(boardHeight - halfHeight, mouse.y - drag.dy));
     drawPiece(piece);
@@ -174,7 +167,6 @@ function resetPuzzle() {
     showCount();
 }
 
-// Создаём контуры домика и кнопки-детали один раз.
 for (const piece of pieces) {
     const target = document.createElement("div");
     target.className = "target " + piece.type;
@@ -196,7 +188,6 @@ for (const piece of pieces) {
     board.append(element);
 }
 
-// Pointer-события работают и с мышью, и с сенсорным экраном.
 board.onpointermove = moveDrag;
 board.onpointerup = endDrag;
 board.onpointercancel = endDrag;

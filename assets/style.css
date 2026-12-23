@@ -21,7 +21,6 @@ header {
     font-weight: bold;
 }
 
-/* Логотип: круг и две страницы книги. */
 .logo {
     position: relative;
     display: inline-block;
@@ -49,7 +48,6 @@ header {
     transform: skewY(-12deg);
 }
 
-/* На узком экране пункты меню переходят на новую строку. */
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -86,7 +84,6 @@ footer {
     padding-top: 8px;
 }
 
-/* На телефоне фотография находится над текстом. */
 @media (max-width: 480px) {
     article img {
         float: none;

@@ -1,4 +1,3 @@
-// Одинаковый индекс в двух массивах соответствует одной паре фраз.
 const latin = [
     "Consuetudo est altera natura",
     "Nota bene",
@@ -21,7 +20,6 @@ function createPhrase() {
         return;
     }
 
-    // Случайно выбираем один ещё не использованный индекс.
     const position = Math.floor(Math.random() * remaining.length);
     const phraseIndex = remaining[position];
     remaining.splice(position, 1);
@@ -29,7 +27,6 @@ function createPhrase() {
     const number = container.children.length;
     const row = document.createElement("p");
     row.id = "phrase" + number;
-    // Чередуем цвет фона строк.
     if (number % 2 === 0) {
         row.className = "class2";
     } else {
@@ -50,7 +47,6 @@ function createPhrase() {
 }
 
 function recolor() {
-    // Вторая и четвёртая строки имеют индексы 1 и 3.
     for (let index = 1; index < container.children.length; index += 2) {
         container.children[index].classList.add("bold-row");
     }

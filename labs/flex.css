@@ -32,7 +32,6 @@
     z-index: 3;
 }
 
-/* Обычное состояние: видна только первая картинка. */
 .boy-two,
 .boy-three,
 .question,
@@ -51,7 +50,6 @@
     z-index: 2;
 }
 
-/* Наведение мыши. */
 .flex-picture:hover .boy-one {
     display: none;
 }
@@ -65,7 +63,6 @@
     opacity: 1;
 }
 
-/* Нажатие и удержание кнопки мыши. */
 .flex-picture:active {
     animation: shake-horizontal .1s 9 alternate ease-in-out;
 }
