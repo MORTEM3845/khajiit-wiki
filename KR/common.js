@@ -23,6 +23,15 @@ var GameStorage = {
         } catch {
             return false;
         }
+    },
+
+    clear: function() {
+        try {
+            localStorage.removeItem(GameStorage.key);
+            return true;
+        } catch {
+            return false;
+        }
     }
 };
 

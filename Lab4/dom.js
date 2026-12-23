@@ -49,8 +49,7 @@ function createPhrase() {
 }
 
 function recolor() {
-    document.documentElement.style.setProperty("--color-even", "#c20a78");
-    document.documentElement.style.setProperty("--weight-even", "bold");
+    container.classList.add("bold-even");
 }
 
 document.getElementById("create").onclick = createPhrase;

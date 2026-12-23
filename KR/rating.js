@@ -40,3 +40,13 @@ for (let i = 0; i < records.length; i++) {
     for (const value of fields) row.append(makeElement("td", "", String(value)));
     byId("rating-body").append(row);
 }
+
+byId("clear-rating").disabled = records.length === 0;
+byId("clear-rating").onclick = function() {
+    if (!confirm("Очистить все результаты рейтинга?")) return;
+    if (GameStorage.clear()) {
+        location.replace("rating.html?palette=" + document.body.dataset.palette);
+    } else {
+        byId("rating-note").textContent = "Не удалось очистить рейтинг.";
+    }
+};

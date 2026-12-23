@@ -1,8 +1,3 @@
-:root {
-    --color-even: #000;
-    --weight-even: normal;
-}
-
 #rand p {
     margin: 8px 0;
     padding: 6px;
@@ -21,7 +16,6 @@
     background-color: #ffebcf;
 }
 
-#rand p:nth-child(even) {
-    color: var(--color-even);
-    font-weight: var(--weight-even);
+#rand.bold-even p:nth-child(even) {
+    font-weight: bold;
 }
