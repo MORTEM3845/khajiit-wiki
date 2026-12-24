@@ -24,7 +24,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--control-border);
+    border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--surface);
     font-size: clamp(24px, 7vw, 36px);
@@ -55,11 +55,11 @@
 .basket { min-height: 90px; margin: 0; padding: 6px 8px; border-style: dashed; overflow-wrap: anywhere; }
 .basket strong { display: block; margin-bottom: 6px; }
 .basket-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.basket-items span { border: 1px solid var(--control-border); padding: 3px; }
+.basket-items span { border: 1px solid var(--border); padding: 3px; }
 
 .rating-scroll { overflow-x: auto; }
 .rating-table { border-collapse: collapse; }
-.rating-table th, .rating-table td { border: 1px solid var(--control-border); padding: 5px 8px; }
+.rating-table th, .rating-table td { border: 1px solid var(--border); padding: 5px 8px; }
 .rating-table th { background: var(--surface); }
 .rating-table tr.current { background: var(--surface); color: var(--accent); }
 .word-option, .animal-card { animation: appear var(--speed, .4s) both; }

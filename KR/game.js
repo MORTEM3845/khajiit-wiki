@@ -133,7 +133,7 @@ WordGame.prototype.renderPairs = function(question) {
         choices.push(shuffle(extra)[0]);
     }
     for (const word of shuffle([question.answer, ...choices])) {
-        const button = makeElement("button", "word-option", word);
+        const button = makeElement("button", "btn word-option", word);
         const choose = () => {
             if (!this.active || this.locked) return;
             const correct = word === question.answer;
@@ -172,7 +172,7 @@ WordGame.prototype.renderRhythm = function(family) {
     track.append(bar);
     const arrows = makeElement("div", "arrows");
     for (const arrow of arrowKeys) {
-        const button = makeElement("button", arrow.direction, arrow.symbol);
+        const button = makeElement("button", "btn " + arrow.direction, arrow.symbol);
         button.setAttribute("aria-label", arrow.label);
         button.onclick = () => this.pressArrow(arrow.key);
         arrows.append(button);
@@ -251,7 +251,7 @@ WordGame.prototype.renderGroups = function(question) {
     const items = [];
     this.group = { placed: 0, errors: 0, selected: null };
     for (const category of shuffle(question.categories)) {
-        const basket = makeElement("button", "basket");
+        const basket = makeElement("button", "btn basket");
         basket.dataset.category = category.name;
         basket.append(makeElement("strong", "", category.name), makeElement("span", "basket-items"));
         basket.ondragover = event => event.preventDefault();
@@ -262,7 +262,7 @@ WordGame.prototype.renderGroups = function(question) {
         basket.onclick = () => this.placeAnimal(basket);
         baskets.append(basket);
         for (const [name, icon] of shuffle(category.animals).slice(0, this.settings.cardsPerGroup)) {
-            const card = makeElement("button", "animal-card");
+            const card = makeElement("button", "btn animal-card");
             card.append(makeElement("span", "", icon), document.createTextNode(name));
             card.dataset.category = category.name;
             card.draggable = true;

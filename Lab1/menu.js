@@ -4,7 +4,7 @@ const menuButton = document.createElement("button");
 
 siteNavigation.id = "site-menu";
 menuButton.type = "button";
-menuButton.className = "menu-toggle";
+menuButton.className = "btn menu-toggle";
 menuButton.textContent = "Меню";
 menuButton.setAttribute("aria-controls", siteNavigation.id);
 menuButton.setAttribute("aria-expanded", "false");
