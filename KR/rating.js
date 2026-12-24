@@ -1,7 +1,6 @@
 "use strict";
 
 const params = new URLSearchParams(location.search);
-applyPalette(params.get("palette"));
 const recordId = params.get("id");
 const records = GameStorage.load();
 let stored = true;
@@ -47,7 +46,7 @@ byId("clear-rating").disabled = records.length === 0;
 byId("clear-rating").onclick = function() {
     if (!confirm("Очистить все результаты рейтинга?")) return;
     if (GameStorage.clear()) {
-        location.replace("rating.html?palette=" + document.body.dataset.palette);
+        location.replace("rating.html");
     } else {
         byId("rating-note").textContent = "Не удалось очистить рейтинг.";
     }

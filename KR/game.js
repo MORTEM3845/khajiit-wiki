@@ -2,7 +2,6 @@
 
 var WordGame = function(params) {
     this.name = (params.get("name") || "Игрок").trim().slice(0, 24) || "Игрок";
-    this.palette = applyPalette(params.get("palette"));
     this.difficulty = normalizeDifficulty(params.get("difficulty"));
     this.demo = params.get("demo") === "1";
     this.level = 1;
@@ -345,6 +344,6 @@ WordGame.prototype.saveResult = function() {
 
 WordGame.prototype.finishGame = function() {
     const record = this.saveResult();
-    location.href = "rating.html?" + new URLSearchParams({ ...record, palette: this.palette });
+    location.href = "rating.html?" + new URLSearchParams(record);
 };
 const game = new WordGame(new URLSearchParams(location.search));

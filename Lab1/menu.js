@@ -1,5 +1,3 @@
-"use strict";
-
 const siteHeader = document.querySelector("header");
 const siteNavigation = siteHeader.querySelector("nav");
 const menuButton = document.createElement("button");

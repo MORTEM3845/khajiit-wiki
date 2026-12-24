@@ -1,5 +1,3 @@
-"use strict";
-
 const latin = [
     "Tandem evigilavisti",
     "Via tua te ad calidas arenas ducat",

@@ -1,5 +1,3 @@
-"use strict";
-
 const board = document.getElementById("board");
 const rotateButton = document.getElementById("rotate");
 const resetButton = document.getElementById("reset");
@@ -65,8 +63,9 @@ function showSuccess() {
 }
 
 function checkPlacement(piece) {
-    const distance = Math.hypot(piece.x - piece.targetX, piece.y - piece.targetY);
-    if (distance > 23 || piece.angle !== 0) {
+    const dx = Math.abs(piece.x - piece.targetX);
+    const dy = Math.abs(piece.y - piece.targetY);
+    if (dx > 23 || dy > 23 || piece.angle !== 0) {
         return;
     }
 

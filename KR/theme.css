@@ -1,25 +1,3 @@
-body {
-    color-scheme: dark;
-}
-
-body[data-palette="sand"] {
-    --background: #3b2e20;
-    --surface: #493725;
-    --border: #66503a;
-    --control-border: #a1835d;
-    --control-hover: #66503a;
-    --accent: #efd0a0;
-}
-
-body[data-palette="sea"] {
-    --background: #202a33;
-    --surface: #293b47;
-    --border: #405563;
-    --control-border: #718e9f;
-    --control-hover: #405563;
-    --accent: #a7d6e7;
-}
-
 input,
 select {
     max-width: 100%;
@@ -37,3 +15,7 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
+
+:where(button:not(.flex-picture, .piece):enabled:hover) {
+    background: var(--control-hover);
+}

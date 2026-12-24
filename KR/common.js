@@ -45,12 +45,6 @@ function normalizeDifficulty(value) {
     return Object.hasOwn(difficultyLabels, value) ? value : "normal";
 }
 
-function applyPalette(value) {
-    const palette = ["forest", "sand", "sea"].includes(value) ? value : "forest";
-    document.body.dataset.palette = palette;
-    return palette;
-}
-
 function shuffle(items) {
     const result = items.slice();
     for (let i = result.length - 1; i > 0; i--) {
