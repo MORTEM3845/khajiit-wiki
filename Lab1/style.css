@@ -103,32 +103,62 @@ header {
     height: 48px;
     flex-shrink: 0;
     color: var(--accent);
-    background:
-        linear-gradient(45deg, currentColor 50%, transparent 50%) 7px 7px / 15px 15px no-repeat,
-        linear-gradient(-45deg, currentColor 50%, transparent 50%) 26px 7px / 15px 15px no-repeat;
 }
 
-.logo::before {
-    content: "";
+.logo span {
     position: absolute;
+    background: currentColor;
+}
+
+.logo .ear {
+    top: 7px;
+    width: 15px;
+    height: 15px;
+}
+
+.ear.left {
+    left: 7px;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.ear.right {
+    right: 7px;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.logo .head {
     left: 6px;
     top: 14px;
     width: 36px;
     height: 27px;
     border-radius: 42% 42% 48% 48%;
-    background: currentColor;
 }
 
-.logo::after {
-    content: "";
-    position: absolute;
-    top: 24px;
-    left: 15px;
-    width: 5px;
-    height: 5px;
+.logo .eye,
+.logo .nose {
     border-radius: 50%;
     background: var(--background);
-    box-shadow: 13px 0 var(--background), 6.5px 6px 0 -1px var(--background);
+}
+
+.logo .eye {
+    top: 24px;
+    width: 5px;
+    height: 5px;
+}
+
+.eye.left {
+    left: 15px;
+}
+
+.eye.right {
+    right: 15px;
+}
+
+.logo .nose {
+    top: 31px;
+    left: 22.5px;
+    width: 3px;
+    height: 3px;
 }
 
 nav {
